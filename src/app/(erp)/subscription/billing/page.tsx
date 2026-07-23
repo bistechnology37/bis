@@ -5,7 +5,7 @@ import { Download } from 'lucide-react';
 import type { BillingRecord, RegionalSettings, Subscription } from '@/types';
 import { billing_service, organization_service, subscription_service } from '@/services';
 import { format_currency, format_date } from '@/localization/formatters';
-import { use_permissions } from '@/permissions/use_permissions';
+import { usePermissions } from '@/permissions/use_permissions';
 import { RequirePermission } from '@/components/access/guards';
 import { PageHeader } from '@/components/layout/page_header';
 import { DataTable, type Column } from '@/components/data/data_table';
@@ -23,7 +23,7 @@ const BILLING_STATUS: Record<BillingRecord['billing_status'], { tone: BadgeTone;
 };
 
 export default function BillingPage() {
-  const { can } = use_permissions();
+  const { can } = usePermissions();
   const can_export = can('subscription.billing.export');
 
   const [records, set_records] = useState<BillingRecord[]>([]);

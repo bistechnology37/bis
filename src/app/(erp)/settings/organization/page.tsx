@@ -10,7 +10,7 @@ import {
   INDUSTRIES,
   ORGANIZATION_TYPES,
 } from '@/config/reference_data';
-import { use_actor, use_permissions } from '@/permissions/use_permissions';
+import { use_actor, usePermissions } from '@/permissions/use_permissions';
 import { RequirePermission } from '@/components/access/guards';
 import { PageHeader } from '@/components/layout/page_header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -46,7 +46,7 @@ function to_defaults(org: Organization): OrganizationProfileValues {
 
 export default function OrganizationSettingsPage() {
   const actor = use_actor();
-  const { can } = use_permissions();
+  const { can } = usePermissions();
   const can_update = can('settings.organization.update');
 
   const [organization, set_organization] = useState<Organization | null>(null);

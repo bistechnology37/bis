@@ -3,7 +3,7 @@
 import { forwardRef, type SelectHTMLAttributes } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/cn';
-import { use_field_aria } from './form_field';
+import { useFieldAria } from './form_field';
 
 export interface SelectOption {
   value: string;
@@ -23,7 +23,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
   { options, placeholder, has_error, className, ...props },
   ref,
 ) {
-  const aria = use_field_aria(props);
+  const aria = useFieldAria(props);
   const invalid = has_error || aria['aria-invalid'] === true;
   return (
     <div className="relative">

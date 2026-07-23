@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { Plus, MoreHorizontal } from 'lucide-react';
 import type { Branch, Company, RecordStatus } from '@/types';
 import { branch_service, company_service } from '@/services';
-import { use_actor, use_permissions } from '@/permissions/use_permissions';
+import { use_actor, usePermissions } from '@/permissions/use_permissions';
 import { toast } from '@/state/toast_store';
 import { format_date } from '@/localization/formatters';
 import { PageHeader } from '@/components/layout/page_header';
@@ -51,7 +51,7 @@ function BranchesView() {
   const search_params = useSearchParams();
   const company_filter = search_params.get('company_id') ?? '';
   const actor = use_actor();
-  const { can } = use_permissions();
+  const { can } = usePermissions();
 
   const [rows, set_rows] = useState<Branch[]>([]);
   const [companies, set_companies] = useState<Company[]>([]);

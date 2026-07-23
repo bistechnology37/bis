@@ -2,7 +2,7 @@
 
 import { forwardRef, type TextareaHTMLAttributes } from 'react';
 import { cn } from '@/lib/cn';
-import { use_field_aria } from './form_field';
+import { useFieldAria } from './form_field';
 
 export interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   has_error?: boolean;
@@ -12,7 +12,7 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function 
   { has_error, className, rows = 4, ...props },
   ref,
 ) {
-  const aria = use_field_aria(props);
+  const aria = useFieldAria(props);
   const invalid = has_error || aria['aria-invalid'] === true;
   return (
     <textarea

@@ -1,6 +1,6 @@
 'use client';
 
-import { Check, Cloud, CloudOff, Loader2 } from 'lucide-react';
+import { Check, CloudOff, Loader2 } from 'lucide-react';
 import { use_onboarding_store } from '@/state/onboarding_store';
 import { useTranslation } from '@/localization/i18n';
 

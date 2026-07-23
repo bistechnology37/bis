@@ -9,7 +9,7 @@ import { Avatar } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { RequirePermission } from '@/components/access/guards';
-import { use_permissions } from '@/permissions/use_permissions';
+import { usePermissions } from '@/permissions/use_permissions';
 import { role_service, people_service } from '@/services';
 import { toast } from '@/state/toast_store';
 import { format_relative } from '@/localization/formatters';
@@ -25,7 +25,7 @@ interface ReviewRow {
 }
 
 function AccessReviews() {
-  const { can } = use_permissions();
+  const { can } = usePermissions();
   const can_decide = can('access.access_reviews.approve') || can('access.access_reviews.reject');
   const can_approve = can('access.access_reviews.approve');
   const can_reject = can('access.access_reviews.reject');

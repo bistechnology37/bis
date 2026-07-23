@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Pencil, Building } from 'lucide-react';
 import type { Organization } from '@/types';
 import { organization_service } from '@/services';
-import { use_actor, use_permissions } from '@/permissions/use_permissions';
+import { use_actor, usePermissions } from '@/permissions/use_permissions';
 import { toast } from '@/state/toast_store';
 import { find_country } from '@/config/reference_data';
 import { format_date } from '@/localization/formatters';
@@ -35,7 +35,7 @@ export default function OrganizationPage() {
 
 function OrganizationView() {
   const actor = use_actor();
-  const { can } = use_permissions();
+  const { can } = usePermissions();
   const can_update = can('enterprise.organization.update');
 
   const [org, set_org] = useState<Organization | null>(null);

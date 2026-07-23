@@ -12,7 +12,7 @@ import {
 import type { Package, Quota, RegionalSettings, Subscription } from '@/types';
 import { organization_service, subscription_service } from '@/services';
 import { format_currency, format_date } from '@/localization/formatters';
-import { use_permissions } from '@/permissions/use_permissions';
+import { usePermissions } from '@/permissions/use_permissions';
 import { RequirePermission } from '@/components/access/guards';
 import { PageHeader } from '@/components/layout/page_header';
 import { MetricCard } from '@/components/data/metric_card';
@@ -40,7 +40,7 @@ interface OverviewData {
 }
 
 export default function SubscriptionOverviewPage() {
-  const { can } = use_permissions();
+  const { can } = usePermissions();
   const [data, set_data] = useState<OverviewData | null>(null);
   const [is_loading, set_loading] = useState(true);
   const [is_error, set_error] = useState(false);

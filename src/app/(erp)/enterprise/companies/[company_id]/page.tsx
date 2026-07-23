@@ -5,7 +5,7 @@ import { useParams, useRouter } from 'next/navigation';
 import { Pencil, Archive, RotateCcw, Building2 } from 'lucide-react';
 import type { Branch, Company } from '@/types';
 import { branch_service, company_service } from '@/services';
-import { use_actor, use_permissions } from '@/permissions/use_permissions';
+import { use_actor, usePermissions } from '@/permissions/use_permissions';
 import { toast } from '@/state/toast_store';
 import { find_country } from '@/config/reference_data';
 import { format_date } from '@/localization/formatters';
@@ -57,7 +57,7 @@ function CompanyDetailView() {
   const company_id = params.company_id;
   const router = useRouter();
   const actor = use_actor();
-  const { can } = use_permissions();
+  const { can } = usePermissions();
 
   const [company, set_company] = useState<Company | null>(null);
   const [branches, set_branches] = useState<Branch[]>([]);

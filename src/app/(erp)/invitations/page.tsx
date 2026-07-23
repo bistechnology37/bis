@@ -14,7 +14,7 @@ import { FormField } from '@/components/forms/form_field';
 import { TextInput } from '@/components/forms/text_input';
 import { Select, type SelectOption } from '@/components/forms/select';
 import { PermissionGate, RequirePermission } from '@/components/access/guards';
-import { use_permissions, use_actor } from '@/permissions/use_permissions';
+import { usePermissions, use_actor } from '@/permissions/use_permissions';
 import { membership_service, role_service } from '@/services';
 import { toast } from '@/state/toast_store';
 import { format_date } from '@/localization/formatters';
@@ -124,7 +124,7 @@ function InviteMemberModal({
 }
 
 function InvitationsList() {
-  const { can } = use_permissions();
+  const { can } = usePermissions();
   const can_manage = can('access.invitations.create');
   const can_revoke = can('access.invitations.reject');
 

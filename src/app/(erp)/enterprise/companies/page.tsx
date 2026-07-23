@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Plus, MoreHorizontal } from 'lucide-react';
 import type { Company, RecordStatus } from '@/types';
 import { company_service } from '@/services';
-import { use_actor, use_permissions } from '@/permissions/use_permissions';
+import { use_actor, usePermissions } from '@/permissions/use_permissions';
 import { toast } from '@/state/toast_store';
 import { find_country } from '@/config/reference_data';
 import { format_date } from '@/localization/formatters';
@@ -54,7 +54,7 @@ export default function CompaniesPage() {
 function CompaniesView() {
   const router = useRouter();
   const actor = use_actor();
-  const { can } = use_permissions();
+  const { can } = usePermissions();
 
   const [rows, set_rows] = useState<Company[]>([]);
   const [total, set_total] = useState(0);

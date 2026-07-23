@@ -6,7 +6,7 @@ import { Lock } from 'lucide-react';
 import { NAV_GROUPS, PLATFORM_NAV, type NavGroup } from '@/config/navigation';
 import { AppLogo } from '@/components/ui/app_logo';
 import { useTranslation } from '@/localization/i18n';
-import { use_permissions } from '@/permissions/use_permissions';
+import { usePermissions } from '@/permissions/use_permissions';
 import { Tooltip } from '@/components/ui/tooltip';
 import { cn } from '@/lib/cn';
 
@@ -17,7 +17,7 @@ function is_active(pathname: string, href: string): boolean {
 export function AppSidebar({ is_collapsed }: { is_collapsed: boolean }) {
   const pathname = usePathname();
   const { t } = useTranslation();
-  const { can_any, session } = use_permissions();
+  const { can_any, session } = usePermissions();
 
   const groups: NavGroup[] = [...NAV_GROUPS];
   if (session?.user.is_platform_admin) groups.push(PLATFORM_NAV);

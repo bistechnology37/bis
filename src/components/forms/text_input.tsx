@@ -2,7 +2,7 @@
 
 import { forwardRef, type InputHTMLAttributes, type ReactNode } from 'react';
 import { cn } from '@/lib/cn';
-import { use_field_aria } from './form_field';
+import { useFieldAria } from './form_field';
 
 export interface TextInputProps extends InputHTMLAttributes<HTMLInputElement> {
   start_adornment?: ReactNode;
@@ -19,7 +19,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(function T
   { start_adornment, end_adornment, has_error, is_ltr_field, className, ...props },
   ref,
 ) {
-  const aria = use_field_aria(props);
+  const aria = useFieldAria(props);
   const invalid = has_error || aria['aria-invalid'] === true;
 
   const input = (

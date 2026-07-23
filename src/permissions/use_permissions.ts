@@ -6,7 +6,7 @@ import { session_can } from './check';
 
 // Hook exposing permission checks for the active session context.
 // UX gating only — never a security boundary.
-export function use_permissions() {
+export function usePermissions() {
   const session = use_session_store((s) => s.session);
 
   const can = useCallback((key: string) => session_can(session, key), [session]);

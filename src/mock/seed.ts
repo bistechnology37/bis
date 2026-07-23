@@ -268,7 +268,7 @@ const ROLE_DEFS: Array<{ code: string; name: string; scope: Role['scope_level'];
   { code: 'external_user', name: 'External User', scope: 'company', custom: false, members: 1 },
 ];
 
-export const SEED_ROLES: Role[] = ROLE_DEFS.map((def, i) => ({
+export const SEED_ROLES: Role[] = ROLE_DEFS.map((def) => ({
   ...base_record({ id: `role-${def.code}`, created_at: iso_days_ago(410) }),
   code: def.code,
   name: def.name,

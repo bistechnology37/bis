@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { ShieldAlert } from 'lucide-react';
-import { use_permissions } from '@/permissions/use_permissions';
+import { usePermissions } from '@/permissions/use_permissions';
 import { RequirePermission } from '@/components/access/guards';
 import { PageHeader } from '@/components/layout/page_header';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -13,7 +13,7 @@ import { DescriptionList } from '@/components/data/description_list';
 import { toast } from '@/state/toast_store';
 
 export default function SecuritySettingsPage() {
-  const { can } = use_permissions();
+  const { can } = usePermissions();
   const can_configure = can('settings.security.configure');
 
   // Local-only demonstration state — nothing here changes real security.

@@ -14,7 +14,7 @@ interface FieldContextValue {
 const FieldContext = createContext<FieldContextValue | null>(null);
 
 // Consumed by input components to auto-wire id + aria-describedby + invalid.
-export function use_field(): Partial<FieldContextValue> {
+export function useField(): Partial<FieldContextValue> {
   return useContext(FieldContext) ?? {};
 }
 
@@ -88,12 +88,12 @@ export function FormField({
 }
 
 // Shared aria wiring for controls placed inside a FormField.
-export function use_field_aria(props: {
+export function useFieldAria(props: {
   id?: string;
   'aria-describedby'?: string;
   'aria-invalid'?: AriaAttributes['aria-invalid'];
 }) {
-  const ctx = use_field();
+  const ctx = useField();
   const described_by =
     [ctx.description_id, ctx.is_invalid ? ctx.error_id : undefined, props['aria-describedby']]
       .filter(Boolean)

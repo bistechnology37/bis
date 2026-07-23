@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { use_permissions } from '@/permissions/use_permissions';
+import { usePermissions } from '@/permissions/use_permissions';
 import { AccessDeniedState } from '@/components/feedback/states';
 
 // Page-body guard for the platform-administration surface. These pages are
@@ -9,7 +9,7 @@ import { AccessDeniedState } from '@/components/feedback/states';
 // boundary). When the active demo user is not a platform admin we render an
 // AccessDeniedState pointing at the correct demo persona.
 export function PlatformAdminGuard({ children }: { children: ReactNode }) {
-  const { session } = use_permissions();
+  const { session } = usePermissions();
 
   if (!session?.user.is_platform_admin) {
     return (

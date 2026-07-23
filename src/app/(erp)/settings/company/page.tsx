@@ -6,7 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import type { Company } from '@/types';
 import { company_service } from '@/services';
 import { COMPANY_TYPES, COUNTRIES } from '@/config/reference_data';
-import { use_actor, use_permissions } from '@/permissions/use_permissions';
+import { use_actor, usePermissions } from '@/permissions/use_permissions';
 import { use_session_store } from '@/state/session_store';
 import { RequirePermission } from '@/components/access/guards';
 import { PageHeader } from '@/components/layout/page_header';
@@ -41,7 +41,7 @@ function to_defaults(company: Company): CompanyProfileValues {
 
 export default function CompanySettingsPage() {
   const actor = use_actor();
-  const { can } = use_permissions();
+  const { can } = usePermissions();
   const can_update = can('settings.company.update');
   const active_company_id = use_session_store((s) => s.session?.active_context.company_id ?? null);
 

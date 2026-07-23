@@ -5,7 +5,7 @@ import { useParams, useRouter } from 'next/navigation';
 import { Pencil, Archive, RotateCcw, Boxes } from 'lucide-react';
 import type { Branch, Department } from '@/types';
 import { branch_service, department_service } from '@/services';
-import { use_actor, use_permissions } from '@/permissions/use_permissions';
+import { use_actor, usePermissions } from '@/permissions/use_permissions';
 import { toast } from '@/state/toast_store';
 import { format_date } from '@/localization/formatters';
 import { PageHeader } from '@/components/layout/page_header';
@@ -36,7 +36,7 @@ function DepartmentDetailView() {
   const department_id = params.department_id;
   const router = useRouter();
   const actor = use_actor();
-  const { can } = use_permissions();
+  const { can } = usePermissions();
 
   const [department, set_department] = useState<Department | null>(null);
   const [branch, set_branch] = useState<Branch | null>(null);

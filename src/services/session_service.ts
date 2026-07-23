@@ -31,7 +31,7 @@ function regional_for_scope(level: HierarchyLevel, scope_id: string) {
 }
 
 // Expand a person's root scopes into every context they may switch between.
-function build_contexts(person_id: string, is_platform_admin: boolean): BusinessContext[] {
+function build_contexts(person_id: string, _is_platform_admin: boolean): BusinessContext[] {
   const org = table('organizations')[0];
   const companies = table('companies');
   const branches = table('branches');

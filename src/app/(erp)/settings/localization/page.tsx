@@ -15,7 +15,7 @@ import {
   format_datetime,
   format_number,
 } from '@/localization/formatters';
-import { use_actor, use_permissions } from '@/permissions/use_permissions';
+import { use_actor, usePermissions } from '@/permissions/use_permissions';
 import { RequirePermission } from '@/components/access/guards';
 import { PageHeader } from '@/components/layout/page_header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -66,7 +66,7 @@ const SAMPLE_NUMBER = 1234567.891;
 
 export default function LocalizationSettingsPage() {
   const actor = use_actor();
-  const { can } = use_permissions();
+  const { can } = usePermissions();
   const can_configure = can('settings.localization.configure');
 
   const [organization, set_organization] = useState<Organization | null>(null);

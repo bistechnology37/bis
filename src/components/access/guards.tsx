@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { useTranslation } from '@/localization/i18n';
-import { use_permissions } from '@/permissions/use_permissions';
+import { usePermissions } from '@/permissions/use_permissions';
 import { AccessDeniedState } from '@/components/feedback/states';
 
 // Inline gate: render children only when the session holds one of the keys.
@@ -16,7 +16,7 @@ export function PermissionGate({
   children: ReactNode;
   fallback?: ReactNode;
 }) {
-  const { can_any } = use_permissions();
+  const { can_any } = usePermissions();
   return can_any(any_of) ? <>{children}</> : <>{fallback}</>;
 }
 
@@ -28,7 +28,7 @@ export function RequirePermission({
   any_of: string[];
   children: ReactNode;
 }) {
-  const { can_any } = use_permissions();
+  const { can_any } = usePermissions();
   const { t } = useTranslation();
   if (!can_any(any_of)) {
     return (

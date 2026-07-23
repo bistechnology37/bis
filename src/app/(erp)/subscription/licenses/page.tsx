@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { License, Person } from '@/types';
 import { people_service, subscription_service } from '@/services';
-import { use_permissions } from '@/permissions/use_permissions';
+import { usePermissions } from '@/permissions/use_permissions';
 import { RequirePermission } from '@/components/access/guards';
 import { PageHeader } from '@/components/layout/page_header';
 import { DataTable, type Column } from '@/components/data/data_table';
@@ -28,7 +28,7 @@ const LICENSE_TYPE_LABEL: Record<License['license_type'], string> = {
 };
 
 export default function LicensesPage() {
-  const { can } = use_permissions();
+  const { can } = usePermissions();
   const can_assign = can('subscription.licenses.assign');
 
   const [licenses, set_licenses] = useState<License[]>([]);

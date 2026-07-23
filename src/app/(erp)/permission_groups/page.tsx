@@ -15,8 +15,8 @@ import type { Permission, PermissionGroup } from '@/types';
 function group_keys_by_module(keys: string[], catalog: Map<string, Permission>) {
   const grouped: Record<string, { key: string; permission?: Permission }[]> = {};
   for (const key of keys) {
-    const module = key.split('.')[0] ?? 'other';
-    (grouped[module] ??= []).push({ key, permission: catalog.get(key) });
+    const module_key = key.split('.')[0] ?? 'other';
+    (grouped[module_key] ??= []).push({ key, permission: catalog.get(key) });
   }
   return grouped;
 }

@@ -1,5 +1,5 @@
 import type { Company, ListQuery, Paginated, PostalAddress, RegionalSettings, Result } from '@/types';
-import { fail, ok, service_error } from '@/types';
+import { fail, service_error } from '@/types';
 import { company_repository, branch_repository, organization_repository } from '@/repositories';
 import { base_record } from '@/mock/factories';
 import { generate_business_code, generate_uuid } from '@/lib/ids';

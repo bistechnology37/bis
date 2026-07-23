@@ -1,5 +1,5 @@
 import type { Result, VerificationOutcome } from '@/types';
-import { fail, ok, service_error } from '@/types';
+import { fail, service_error } from '@/types';
 import { account_repository } from '@/repositories';
 import { get_controls } from '@/mock/controls';
 import { mock_call } from './mock_call';

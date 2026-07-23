@@ -3,7 +3,7 @@
 import { forwardRef, useState, type InputHTMLAttributes } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 import { cn } from '@/lib/cn';
-import { use_field_aria } from './form_field';
+import { useFieldAria } from './form_field';
 import { INPUT_BASE } from './text_input';
 
 export interface PasswordInputProps extends InputHTMLAttributes<HTMLInputElement> {
@@ -15,7 +15,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(fu
   ref,
 ) {
   const [is_visible, set_visible] = useState(false);
-  const aria = use_field_aria(props);
+  const aria = useFieldAria(props);
   const invalid = has_error || aria['aria-invalid'] === true;
 
   return (

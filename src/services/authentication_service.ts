@@ -26,7 +26,7 @@ export const authentication_service = {
     );
   },
 
-  async request_password_reset(email: string): Promise<Result<{ sent: true }>> {
+  async request_password_reset(_email: string): Promise<Result<{ sent: true }>> {
     // Always report success to avoid leaking which emails exist.
     return mock_call(() => ({ sent: true as const }), { is_mutation: true });
   },

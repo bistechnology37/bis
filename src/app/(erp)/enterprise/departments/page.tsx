@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { Plus, MoreHorizontal } from 'lucide-react';
 import type { Branch, Department, RecordStatus } from '@/types';
 import { branch_service, department_service } from '@/services';
-import { use_actor, use_permissions } from '@/permissions/use_permissions';
+import { use_actor, usePermissions } from '@/permissions/use_permissions';
 import { toast } from '@/state/toast_store';
 import { format_date } from '@/localization/formatters';
 import { PageHeader } from '@/components/layout/page_header';
@@ -54,7 +54,7 @@ function DepartmentsView() {
   const search_params = useSearchParams();
   const branch_filter = search_params.get('branch_id') ?? '';
   const actor = use_actor();
-  const { can } = use_permissions();
+  const { can } = usePermissions();
 
   const [rows, set_rows] = useState<Department[]>([]);
   const [branches, set_branches] = useState<Branch[]>([]);

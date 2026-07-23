@@ -9,7 +9,7 @@ import { use_theme_store } from '@/state/theme_store';
 import { LANGUAGES } from '@/config/reference_data';
 import type { LocaleCode } from '@/localization/dictionaries';
 import type { PaymentOutcome, ProvisioningStageKey, VerificationOutcome } from '@/types';
-import { cn } from '@/lib/cn';
+
 
 const VERIFICATION_OPTIONS: VerificationOutcome[] = [
   'success', 'expired', 'invalid', 'already_used', 'wrong_account', 'rate_limited',

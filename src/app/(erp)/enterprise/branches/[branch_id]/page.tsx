@@ -5,7 +5,7 @@ import { useParams, useRouter } from 'next/navigation';
 import { Pencil, Archive, RotateCcw, MapPin } from 'lucide-react';
 import type { Branch, Company, Department } from '@/types';
 import { branch_service, company_service, department_service } from '@/services';
-import { use_actor, use_permissions } from '@/permissions/use_permissions';
+import { use_actor, usePermissions } from '@/permissions/use_permissions';
 import { toast } from '@/state/toast_store';
 import { find_country } from '@/config/reference_data';
 import { format_date } from '@/localization/formatters';
@@ -46,7 +46,7 @@ function BranchDetailView() {
   const branch_id = params.branch_id;
   const router = useRouter();
   const actor = use_actor();
-  const { can } = use_permissions();
+  const { can } = usePermissions();
 
   const [branch, set_branch] = useState<Branch | null>(null);
   const [company, set_company] = useState<Company | null>(null);
