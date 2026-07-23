@@ -79,13 +79,17 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       )}
       {...props}
     >
-      {is_loading ? (
-        <Loader2 className="size-4 animate-spin" aria-hidden />
+      {/* Slot requires a single child, so in as_child mode we forward only
+          children — callers place any icon inside the child element. */}
+      {as_child ? (
+        children
       ) : (
-        start_icon
+        <>
+          {is_loading ? <Loader2 className="size-4 animate-spin" aria-hidden /> : start_icon}
+          {children}
+          {!is_loading && end_icon}
+        </>
       )}
-      {children}
-      {!is_loading && end_icon}
     </Comp>
   );
 });
