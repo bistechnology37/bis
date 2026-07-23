@@ -29,7 +29,7 @@ export function PackageCard({
     <div
       className={cn(
         'relative flex flex-col rounded-xl border bg-surface p-6 transition-shadow',
-        pkg.is_recommended ? 'border-brand-border shadow-e2' : 'border-stroke',
+        pkg.is_recommended ? 'border-brand-border' : 'border-stroke',
         is_selected && 'ring-2 ring-[color:var(--accent-default)]',
       )}
     >

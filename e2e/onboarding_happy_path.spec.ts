@@ -16,10 +16,13 @@ test('completes the onboarding happy path to the dashboard', async ({ page }) =>
   await page.getByLabel(/last name/i).fill('Ahmed');
   await page.getByLabel(/email address/i).fill('layla.ahmed@example.com');
   await page.getByLabel(/mobile number/i).fill('50 123 4567');
-  await page.getByLabel('Password', { exact: true }).fill('Str0ng!Passw0rd');
-  await page.getByLabel(/confirm password/i).fill('Str0ng!Passw0rd');
+  // Target the two password inputs by autocomplete — their labels carry a
+  // required-asterisk, so an exact label match is unreliable.
+  const passwords = page.locator('input[autocomplete="new-password"]');
+  await passwords.nth(0).fill('Str0ng!Passw0rd');
+  await passwords.nth(1).fill('Str0ng!Passw0rd');
   await page.getByLabel(/city/i).fill('Dubai');
-  await page.getByText(/i accept the terms/i).click();
+  await page.getByRole('checkbox', { name: /i accept the terms/i }).click();
   await page.getByRole('button', { name: /create account/i }).click();
 
   // 3. Email verification (simulate clicking the emailed link)
