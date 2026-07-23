@@ -117,6 +117,12 @@ export interface OnboardingDraft {
   updated_at: string;
 }
 
+// A partial draft update. step_states accepts a partial map so callers can
+// mark a single step without supplying every step's state.
+export type OnboardingDraftPatch = Partial<Omit<OnboardingDraft, 'step_states'>> & {
+  step_states?: Partial<Record<OnboardingStep, StepState>>;
+};
+
 export interface RegistrationRequest extends BaseRecord {
   reference: string;
   email: string;

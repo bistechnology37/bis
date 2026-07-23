@@ -1,4 +1,4 @@
-import type { OnboardingDraft, OnboardingStep, Result, StepState } from '@/types';
+import type { OnboardingDraft, OnboardingDraftPatch, OnboardingStep, Result, StepState } from '@/types';
 import { fail, ok, service_error } from '@/types';
 import { STORAGE_KEYS, ONBOARDING_DRAFT_VERSION } from '@/config/constants';
 import { ONBOARDING_STEP_ORDER } from '@/types';
@@ -80,7 +80,7 @@ export const onboarding_service = {
   },
 
   // Merge a partial patch into the draft, honouring the save-failure knob.
-  async save(patch: Partial<OnboardingDraft>): Promise<Result<OnboardingDraft>> {
+  async save(patch: OnboardingDraftPatch): Promise<Result<OnboardingDraft>> {
     await simulate_latency(0.5);
     const controls = get_controls();
     if (controls.force_save_failure || controls.is_offline) {
