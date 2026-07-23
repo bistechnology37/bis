@@ -1,0 +1,290 @@
+/* ============================================================
+   BIS ERP — global stylesheet
+   Order matters: Tailwind first, then the design tokens (the visual
+   source of truth), then the Tailwind theme bridge that exposes the
+   SEMANTIC tokens as utility classes. Components must only ever use
+   the semantic utilities defined here — never a primitive ramp.
+   ============================================================ */
+@import 'tailwindcss';
+@import '../styles/tokens.css';
+
+/* ------------------------------------------------------------
+   Theme bridge — map semantic tokens onto Tailwind's theme so
+   `bg-surface`, `text-fg`, `border-stroke` etc. resolve to the
+   runtime CSS variable. `inline` keeps the var() reference live so
+   data-theme + dir swaps recolour without a rebuild.
+   ------------------------------------------------------------ */
+@theme inline {
+  /* fonts */
+  --font-sans: var(--font-family-sans);
+  --font-mono: var(--font-family-mono);
+
+  /* canvas + surfaces */
+  --color-canvas: var(--bg-canvas);
+  --color-canvas-subtle: var(--bg-canvas-subtle);
+  --color-inset: var(--bg-inset);
+  --color-surface: var(--surface-default);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-overlay: var(--surface-overlay);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-active: var(--surface-active);
+  --color-surface-selected: var(--surface-selected);
+  --color-surface-disabled: var(--surface-disabled);
+
+  /* foreground / text */
+  --color-fg: var(--text-primary);
+  --color-fg-secondary: var(--text-secondary);
+  --color-fg-tertiary: var(--text-tertiary);
+  --color-fg-placeholder: var(--text-placeholder);
+  --color-fg-disabled: var(--text-disabled);
+  --color-fg-inverse: var(--text-inverse);
+  --color-fg-link: var(--text-link);
+  --color-fg-link-hover: var(--text-link-hover);
+  --color-on-brand: var(--text-on-brand);
+  --color-on-accent: var(--text-on-accent);
+
+  /* borders / strokes */
+  --color-stroke-subtle: var(--border-subtle);
+  --color-stroke: var(--border-default);
+  --color-stroke-strong: var(--border-strong);
+  --color-stroke-focus: var(--border-focus);
+  --color-stroke-disabled: var(--border-disabled);
+
+  /* brand */
+  --color-brand: var(--brand-default);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-active: var(--brand-active);
+  --color-brand-subtle: var(--brand-subtle);
+  --color-brand-subtle-hover: var(--brand-subtle-hover);
+  --color-brand-border: var(--brand-border);
+  --color-brand-text: var(--brand-text);
+
+  /* accent */
+  --color-accent: var(--accent-default);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-active: var(--accent-active);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-accent-border: var(--accent-border);
+  --color-accent-text: var(--accent-text);
+
+  /* status — success */
+  --color-success: var(--success-default);
+  --color-success-hover: var(--success-hover);
+  --color-success-subtle: var(--success-subtle);
+  --color-success-border: var(--success-border);
+  --color-success-text: var(--success-text);
+  --color-success-icon: var(--success-icon);
+  /* status — warning */
+  --color-warning: var(--warning-default);
+  --color-warning-hover: var(--warning-hover);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-warning-border: var(--warning-border);
+  --color-warning-text: var(--warning-text);
+  --color-warning-icon: var(--warning-icon);
+  /* status — danger */
+  --color-danger: var(--danger-default);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-active: var(--danger-active);
+  --color-danger-subtle: var(--danger-subtle);
+  --color-danger-border: var(--danger-border);
+  --color-danger-text: var(--danger-text);
+  --color-danger-icon: var(--danger-icon);
+  /* status — info */
+  --color-info: var(--info-default);
+  --color-info-hover: var(--info-hover);
+  --color-info-subtle: var(--info-subtle);
+  --color-info-border: var(--info-border);
+  --color-info-text: var(--info-text);
+  --color-info-icon: var(--info-icon);
+
+  /* enterprise hierarchy */
+  --color-hierarchy-platform: var(--hierarchy-platform);
+  --color-hierarchy-organization: var(--hierarchy-organization);
+  --color-hierarchy-company: var(--hierarchy-company);
+  --color-hierarchy-branch: var(--hierarchy-branch);
+  --color-hierarchy-department: var(--hierarchy-department);
+  --color-hierarchy-rail: var(--hierarchy-rail);
+  --color-hierarchy-rail-active: var(--hierarchy-rail-active);
+
+  /* table */
+  --color-table-header: var(--table-header-bg);
+  --color-table-header-text: var(--table-header-text);
+  --color-table-row: var(--table-row-bg);
+  --color-table-row-alt: var(--table-row-bg-alt);
+  --color-table-row-hover: var(--table-row-hover);
+  --color-table-row-selected: var(--table-row-selected);
+  --color-table-row-selected-hover: var(--table-row-selected-hover);
+  --color-table-border: var(--table-border);
+  --color-table-border-strong: var(--table-border-strong);
+
+  /* permission signalling */
+  --color-permission-granted: var(--permission-granted);
+  --color-permission-denied: var(--permission-denied);
+  --color-permission-inherited: var(--permission-inherited);
+
+  /* navigation shell */
+  --color-nav: var(--nav-bg);
+  --color-nav-hover: var(--nav-bg-hover);
+  --color-nav-active: var(--nav-bg-active);
+  --color-nav-text: var(--nav-text);
+  --color-nav-text-active: var(--nav-text-active);
+  --color-nav-icon: var(--nav-icon);
+  --color-nav-icon-active: var(--nav-icon-active);
+  --color-nav-border: var(--nav-border);
+  --color-nav-indicator: var(--nav-indicator);
+
+  /* context switcher */
+  --color-context-switcher: var(--context-switcher-bg);
+  --color-context-switcher-border: var(--context-switcher-border);
+  --color-context-switcher-hover: var(--context-switcher-hover);
+  --color-context-active: var(--context-active-bg);
+  --color-context-active-text: var(--context-active-text);
+
+  /* inputs */
+  --color-input: var(--input-bg);
+  --color-input-hover: var(--input-bg-hover);
+  --color-input-disabled: var(--input-bg-disabled);
+  --color-input-border: var(--input-border);
+  --color-input-border-hover: var(--input-border-hover);
+  --color-input-border-focus: var(--input-border-focus);
+  --color-input-border-error: var(--input-border-error);
+  --color-input-text: var(--input-text);
+  --color-input-placeholder: var(--input-placeholder);
+  --color-input-required: var(--input-required);
+
+  /* charts */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+
+  /* elevations exposed as Tailwind shadow utilities */
+  --shadow-e1: var(--elevation-1);
+  --shadow-e2: var(--elevation-2);
+  --shadow-e3: var(--elevation-3);
+  --shadow-e4: var(--elevation-4);
+  --shadow-e5: var(--elevation-5);
+}
+
+/* ------------------------------------------------------------
+   Font bridge — next/font self-hosts the faces and exposes hashed
+   family names through CSS variables. The tokens reference the
+   literal family names ("IBM Plex Sans" ...), so we prepend the
+   loaded variables while keeping the literal names as a fallback.
+   This extends (does not replace) the token font intent.
+   ------------------------------------------------------------ */
+:root {
+  --font-family-sans: var(--font-plex-sans), 'IBM Plex Sans', system-ui, sans-serif;
+  --font-family-mono: var(--font-plex-mono), 'IBM Plex Mono', ui-monospace, monospace;
+}
+[dir='rtl'] {
+  --font-family-sans: var(--font-noto-arabic), var(--font-plex-sans), 'IBM Plex Sans',
+    system-ui, sans-serif;
+}
+
+/* ------------------------------------------------------------
+   Base layer
+   ------------------------------------------------------------ */
+@layer base {
+  * {
+    border-color: var(--border-default);
+  }
+
+  html {
+    height: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100%;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-family-sans);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-base);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Visible, token-driven focus ring for keyboard users only. */
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+    border-radius: var(--radius-sm);
+  }
+
+  /* Numeric / code / email fields stay legible left-to-right inside RTL. */
+  [data-ltr-field] {
+    direction: ltr;
+    text-align: start;
+    unicode-bidi: plaintext;
+  }
+
+  ::selection {
+    background-color: var(--brand-subtle);
+    color: var(--brand-text);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------
+   Reusable semantic utilities — thin helpers so components avoid
+   repeating raw var() expressions. Each references a SEMANTIC token.
+   ------------------------------------------------------------ */
+@layer utilities {
+  .focus-ring-inset:focus-visible {
+    outline: none;
+    box-shadow: inset var(--focus-ring);
+  }
+
+  .skeleton-shimmer {
+    background: var(--gradient-skeleton);
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 1.4s ease-in-out infinite;
+  }
+
+  @keyframes skeleton-shimmer {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
+
+  /* Thin scrollbars that respect the surface tokens. */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: var(--border-strong);
+    border-radius: var(--radius-full);
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  /* Directional-icon helper: flips inline for RTL. */
+  [dir='rtl'] .rtl-flip {
+    transform: scaleX(-1);
+  }
+}

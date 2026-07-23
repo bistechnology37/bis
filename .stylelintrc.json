@@ -1,0 +1,35 @@
+{
+  "rules": {
+    "property-disallowed-list": [
+      [
+        "margin-left",
+        "margin-right",
+        "padding-left",
+        "padding-right",
+        "border-left",
+        "border-right",
+        "border-left-width",
+        "border-right-width",
+        "border-left-color",
+        "border-right-color",
+        "border-left-style",
+        "border-right-style",
+        "border-top-left-radius",
+        "border-top-right-radius",
+        "border-bottom-left-radius",
+        "border-bottom-right-radius",
+        "left",
+        "right"
+      ],
+      {
+        "message": "Physical property is not allowed — use a logical property (margin-inline-start/end, inset-inline-start/end, border-inline-start/end)."
+      }
+    ],
+    "declaration-property-value-disallowed-list": {
+      "text-align": ["left", "right"],
+      "float": ["left", "right"],
+      "clear": ["left", "right"]
+    }
+  },
+  "ignoreFiles": ["src/styles/tokens.css", ".next/**", "node_modules/**"]
+}
