@@ -17,4 +17,5 @@ export { billing_service } from './billing_service';
 export { provisioning_service, build_initial_job } from './provisioning_service';
 export { audit_service, record_audit } from './audit_service';
 export { localization_service } from './localization_service';
+export { platform_service } from './platform_service';
 export { build_session_for_person, apply_context } from './session_service';
