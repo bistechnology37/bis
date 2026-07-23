@@ -19,6 +19,36 @@
   --font-sans: var(--font-family-sans);
   --font-mono: var(--font-family-mono);
 
+  /* ---- type scale, wired to the tokens (fixes text-md + aligns the scale) ----
+     Each size pairs with the token line-height so vertical rhythm is consistent.
+     14px is body; the scale steps are intentional, not Tailwind defaults. */
+  --text-2xs: var(--font-size-2xs);
+  --text-2xs--line-height: var(--line-height-2xs);
+  --text-xs: var(--font-size-xs);
+  --text-xs--line-height: var(--line-height-xs);
+  --text-sm: var(--font-size-sm);
+  --text-sm--line-height: var(--line-height-sm);
+  --text-base: var(--font-size-base);
+  --text-base--line-height: var(--line-height-base);
+  --text-md: var(--font-size-md);
+  --text-md--line-height: var(--line-height-md);
+  --text-lg: var(--font-size-lg);
+  --text-lg--line-height: var(--line-height-lg);
+  --text-xl: var(--font-size-xl);
+  --text-xl--line-height: var(--line-height-xl);
+  --text-2xl: var(--font-size-2xl);
+  --text-2xl--line-height: var(--line-height-2xl);
+  --text-2xl--letter-spacing: var(--letter-spacing-tight);
+  --text-3xl: var(--font-size-3xl);
+  --text-3xl--line-height: var(--line-height-3xl);
+  --text-3xl--letter-spacing: var(--letter-spacing-tight);
+  --text-4xl: var(--font-size-4xl);
+  --text-4xl--line-height: var(--line-height-4xl);
+  --text-4xl--letter-spacing: var(--letter-spacing-tighter);
+  --text-5xl: var(--font-size-5xl);
+  --text-5xl--line-height: var(--line-height-5xl);
+  --text-5xl--letter-spacing: var(--letter-spacing-tighter);
+
   /* canvas + surfaces */
   --color-canvas: var(--bg-canvas);
   --color-canvas-subtle: var(--bg-canvas-subtle);
@@ -209,6 +239,30 @@
     line-height: var(--line-height-base);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'cv05' 1, 'ss03' 1;
+  }
+
+  /* Headings: tighter tracking + balanced wrapping for a refined, modern feel. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: var(--letter-spacing-tight);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Numeric data (metrics, codes, tables) uses lining tabular figures so
+     columns of numbers align — a small detail that reads as "premium". */
+  .tabular-nums,
+  th,
+  [data-numeric] {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1, 'lnum' 1;
   }
 
   /* Visible, token-driven focus ring for keyboard users only. */

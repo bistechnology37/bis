@@ -10,7 +10,7 @@ export const Card = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(f
     <div
       ref={ref}
       className={cn(
-        'rounded-lg border border-stroke bg-surface',
+        'rounded-xl border border-stroke bg-surface',
         className,
       )}
       {...props}
@@ -21,14 +21,16 @@ export const Card = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(f
 export function CardHeader({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn('flex flex-col gap-1 border-b border-stroke-subtle px-5 py-4', className)}
+      className={cn('flex flex-col gap-1 border-b border-stroke-subtle px-5 py-3.5', className)}
       {...props}
     />
   );
 }
 
 export function CardTitle({ className, ...props }: HTMLAttributes<HTMLHeadingElement>) {
-  return <h3 className={cn('text-md font-semibold text-fg', className)} {...props} />;
+  return (
+    <h3 className={cn('text-base font-semibold tracking-tight text-fg', className)} {...props} />
+  );
 }
 
 export function CardDescription({ className, ...props }: HTMLAttributes<HTMLParagraphElement>) {

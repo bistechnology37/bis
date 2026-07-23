@@ -17,11 +17,13 @@ export function MetricCard({ label, value, icon, hint, trend, footer }: MetricCa
     <Card className="p-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-sm text-fg-secondary">{label}</p>
-          <p className="mt-1 text-2xl font-semibold text-fg tabular-nums">{value}</p>
+          <p className="text-xs font-medium uppercase tracking-wide text-fg-tertiary">{label}</p>
+          <p className="mt-2 text-3xl font-semibold leading-none tracking-tight text-fg tabular-nums">
+            {value}
+          </p>
         </div>
         {icon ? (
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-brand-subtle text-brand-text">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand-subtle text-brand-text ring-1 ring-inset ring-brand-border">
             {icon}
           </span>
         ) : null}

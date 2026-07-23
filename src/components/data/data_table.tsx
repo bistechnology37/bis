@@ -85,11 +85,11 @@ export function DataTable<T>({
   return (
     <>
       {/* Desktop / tablet: semantic table */}
-      <div className="scrollbar-thin hidden overflow-x-auto rounded-lg border border-table-border md:block">
-        <table className="w-full border-collapse text-sm">
+      <div className="scrollbar-thin hidden overflow-x-auto rounded-xl border border-table-border bg-surface md:block">
+        <table className="w-full border-collapse text-base">
           {caption ? <caption className="sr-only">{caption}</caption> : null}
           <thead>
-            <tr className="bg-table-header">
+            <tr className="border-b border-table-border bg-table-header">
               {visible.map((c) => {
                 const is_sorted = sort_by === c.key;
                 return (
@@ -99,7 +99,7 @@ export function DataTable<T>({
                     style={{ width: c.width }}
                     aria-sort={is_sorted ? (sort_dir === 'asc' ? 'ascending' : 'descending') : undefined}
                     className={cn(
-                      'h-[var(--table-header-height)] px-4 font-semibold text-table-header-text',
+                      'h-[var(--table-header-height)] px-4 text-xs font-semibold uppercase tracking-wider text-table-header-text',
                       ALIGN[c.align ?? 'start'],
                     )}
                   >
@@ -107,17 +107,20 @@ export function DataTable<T>({
                       <button
                         type="button"
                         onClick={() => onSort(c.key)}
-                        className="inline-flex items-center gap-1 hover:text-fg"
+                        className={cn(
+                          'inline-flex items-center gap-1 transition-colors hover:text-fg',
+                          is_sorted && 'text-fg',
+                        )}
                       >
                         {c.header}
                         {is_sorted ? (
                           sort_dir === 'asc' ? (
-                            <ArrowUp className="size-3.5" aria-hidden />
+                            <ArrowUp className="size-3 text-accent-text" aria-hidden />
                           ) : (
-                            <ArrowDown className="size-3.5" aria-hidden />
+                            <ArrowDown className="size-3 text-accent-text" aria-hidden />
                           )
                         ) : (
-                          <ChevronsUpDown className="size-3.5 opacity-50" aria-hidden />
+                          <ChevronsUpDown className="size-3 opacity-40" aria-hidden />
                         )}
                       </button>
                     ) : (
@@ -135,17 +138,23 @@ export function DataTable<T>({
                 key={get_row_key(row)}
                 onClick={onRowClick ? () => onRowClick(row) : undefined}
                 className={cn(
-                  'bg-table-row transition-colors hover:bg-table-row-hover',
+                  'bg-table-row transition-colors duration-[var(--duration-fast)] hover:bg-table-row-hover',
                   onRowClick && 'cursor-pointer',
                 )}
               >
                 {visible.map((c) => (
-                  <td key={c.key} className={cn('px-4 py-2.5 text-fg', ALIGN[c.align ?? 'start'])}>
+                  <td
+                    key={c.key}
+                    className={cn(
+                      'h-[var(--table-row-height-comfortable)] px-4 text-fg',
+                      ALIGN[c.align ?? 'start'],
+                    )}
+                  >
                     {c.cell(row)}
                   </td>
                 ))}
                 {row_actions ? (
-                  <td className="px-4 py-2.5 text-end" onClick={(e) => e.stopPropagation()}>
+                  <td className="px-4 text-end" onClick={(e) => e.stopPropagation()}>
                     {row_actions(row)}
                   </td>
                 ) : null}
