@@ -3,6 +3,8 @@
 import type { ReactNode } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { cn } from '@/lib/cn';
 import { useTranslation } from '@/localization/i18n';
 
 // Consistent step scaffold: an optional eyebrow, heading, body, and a refined
@@ -21,6 +23,7 @@ export function OnboardingStepShell({
   is_next_loading,
   hide_next,
   aside,
+  variant = 'card',
 }: {
   title: string;
   description?: string;
@@ -34,8 +37,18 @@ export function OnboardingStepShell({
   is_next_loading?: boolean;
   hide_next?: boolean;
   aside?: ReactNode;
+  // 'card' wraps the body in a white card (default); 'plain' is for steps that
+  // render their own cards (localization, payment, review) to avoid nesting.
+  variant?: 'card' | 'plain';
 }) {
   const { t } = useTranslation();
+
+  const body =
+    variant === 'card' ? (
+      <Card className="p-5 sm:p-6 lg:min-h-[420px]">{children}</Card>
+    ) : (
+      children
+    );
 
   return (
     <div className="flex flex-col gap-6">
@@ -47,8 +60,8 @@ export function OnboardingStepShell({
         {description ? <p className="mt-1.5 text-sm text-fg-secondary">{description}</p> : null}
       </div>
 
-      <div className={aside ? 'grid gap-6 lg:grid-cols-[1fr_320px]' : ''}>
-        <div className="min-w-0">{children}</div>
+      <div className={cn(aside && 'grid gap-6 lg:grid-cols-[1fr_320px]')}>
+        <div className="min-w-0">{body}</div>
         {aside ? <div className="min-w-0">{aside}</div> : null}
       </div>
 

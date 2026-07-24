@@ -32,6 +32,7 @@ export default function PaymentStep() {
 
   return (
     <OnboardingStepShell
+      variant="plain"
       title={t('ob.payment.title')}
       description="Review the summary and pay to activate your workspace."
       back_href="/onboarding/billing"

@@ -66,6 +66,7 @@ export default function ReviewStep() {
 
   return (
     <OnboardingStepShell
+      variant="plain"
       title={t('ob.review.title')}
       description={t('ob.review.subtitle')}
       back_href="/onboarding/localization"

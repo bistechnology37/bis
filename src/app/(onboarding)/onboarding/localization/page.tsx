@@ -64,6 +64,7 @@ export default function LocalizationStep() {
 
   return (
     <OnboardingStepShell
+      variant="plain"
       title={t('ob.loc.title')}
       description="Applies to your organization and first company. Each company can override this later."
       back_href="/onboarding/company_contact"
