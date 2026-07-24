@@ -18,6 +18,10 @@
   /* fonts */
   --font-sans: var(--font-family-sans);
   --font-mono: var(--font-family-mono);
+  --font-heading: var(--font-family-heading);
+
+  /* Approved soft card shadow exposed as `shadow-card`. */
+  --shadow-card: var(--elevation-card);
 
   /* ---- type scale, wired to the tokens (fixes text-md + aligns the scale) ----
      Each size pairs with the token line-height so vertical rhythm is consistent.
@@ -210,10 +214,15 @@
 :root {
   --font-family-sans: var(--font-plex-sans), 'IBM Plex Sans', system-ui, sans-serif;
   --font-family-mono: var(--font-plex-mono), 'IBM Plex Mono', ui-monospace, monospace;
+  /* Approved kit heading/control face: Roboto Condensed. Arabic keeps Noto
+     (Roboto Condensed has no Arabic) so RTL headings stay legible. */
+  --font-family-heading: var(--font-roboto-condensed), 'IBM Plex Sans', system-ui, sans-serif;
 }
 [dir='rtl'] {
   --font-family-sans: var(--font-noto-arabic), var(--font-plex-sans), 'IBM Plex Sans',
     system-ui, sans-serif;
+  --font-family-heading: var(--font-noto-arabic), var(--font-roboto-condensed), system-ui,
+    sans-serif;
 }
 
 /* ------------------------------------------------------------
@@ -243,13 +252,24 @@
     font-feature-settings: 'cv05' 1, 'ss03' 1;
   }
 
-  /* Headings: tighter tracking + balanced wrapping for a refined, modern feel. */
+  /* Headings use the approved condensed display face (Roboto Condensed Bold),
+     with tighter tracking + balanced wrapping. */
   h1,
   h2,
   h3,
   h4 {
-    letter-spacing: var(--letter-spacing-tight);
+    font-family: var(--font-family-heading);
+    font-weight: 700;
+    letter-spacing: var(--letter-spacing-normal);
     text-wrap: balance;
+  }
+
+  /* Control/label typography that must match the kit's condensed headings:
+     buttons, navigation, tabs and table headers. Applied via .font-heading. */
+  .font-heading {
+    font-family: var(--font-family-heading);
+    font-weight: 700;
+    letter-spacing: var(--letter-spacing-wide);
   }
 
   p {

@@ -36,7 +36,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
       aria-label={label}
       title={label}
       className={cn(
-        'inline-flex items-center justify-center rounded-md transition-colors',
+        'inline-flex items-center justify-center rounded-lg transition-colors',
         'focus-visible:outline-none disabled:pointer-events-none disabled:opacity-60',
         SIZES[size],
         VARIANTS[variant],

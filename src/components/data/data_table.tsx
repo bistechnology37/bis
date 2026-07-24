@@ -99,7 +99,7 @@ export function DataTable<T>({
                     style={{ width: c.width }}
                     aria-sort={is_sorted ? (sort_dir === 'asc' ? 'ascending' : 'descending') : undefined}
                     className={cn(
-                      'h-[var(--table-header-height)] px-4 text-xs font-semibold uppercase tracking-wider text-table-header-text',
+                      'font-heading h-[var(--table-header-height)] px-4 text-xs uppercase tracking-wider text-table-header-text',
                       ALIGN[c.align ?? 'start'],
                     )}
                   >

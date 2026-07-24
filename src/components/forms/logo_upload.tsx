@@ -54,7 +54,7 @@ export function LogoUpload({
       {value ? (
         <div className="flex items-center gap-4 rounded-lg border border-stroke bg-surface p-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={value} alt="Logo preview" className="size-16 rounded-md object-contain" />
+          <img src={value} alt="Logo preview" className="size-16 rounded-lg object-contain" />
           <button
             type="button"
             onClick={() => onChange(null)}

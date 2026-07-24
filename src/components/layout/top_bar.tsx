@@ -1,6 +1,6 @@
 'use client';
 
-import { Menu, PanelLeftClose, PanelLeft, Search, Bell, Sun, Moon, Globe, HelpCircle, LogOut, User } from 'lucide-react';
+import { Menu, PanelLeftClose, PanelLeft, Search, Bell, Globe, HelpCircle, LogOut, User } from 'lucide-react';
 import * as RadixPopover from '@radix-ui/react-popover';
 import { ContextSwitcher } from './context_switcher';
 import { IconButton } from '@/components/ui/icon_button';
@@ -23,8 +23,6 @@ export function TopBar({
   onOpenMobileNav: () => void;
 }) {
   const { t } = useTranslation();
-  const theme = use_theme_store((s) => s.theme);
-  const toggle_theme = use_theme_store((s) => s.toggle_theme);
   const language = use_theme_store((s) => s.language);
   const set_language = use_theme_store((s) => s.set_language);
   const session = use_session_store((s) => s.session);
@@ -58,7 +56,7 @@ export function TopBar({
       </div>
 
       <div className="ms-auto flex items-center gap-0.5 md:ms-0">
-        <IconButton label={t('shell.theme')} onClick={toggle_theme} icon={theme === 'light' ? <Moon className="size-5" /> : <Sun className="size-5" />} />
+        {/* Theme toggle temporarily hidden — the approved UI kit has no dark palette. */}
 
         <RadixPopover.Root>
           <RadixPopover.Trigger asChild>

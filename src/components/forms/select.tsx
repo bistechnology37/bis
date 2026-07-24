@@ -32,7 +32,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
         {...aria}
         {...props}
         className={cn(
-          'h-[var(--control-height-lg)] w-full appearance-none rounded-md border bg-input pe-9 ps-3 text-base text-input-text transition-colors focus-visible:outline-none disabled:bg-input-disabled',
+          'h-[var(--control-height-lg)] w-full appearance-none rounded-lg border bg-input pe-9 ps-3 text-base text-input-text transition-colors focus-visible:outline-none disabled:bg-input-disabled',
           invalid
             ? 'border-input-border-error focus-visible:shadow-[var(--focus-ring-error)]'
             : 'border-input-border hover:border-input-border-hover focus-visible:border-input-border-focus',

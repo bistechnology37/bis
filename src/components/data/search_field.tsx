@@ -21,7 +21,7 @@ export function SearchField({ value, onChange, placeholder = 'Search…', classN
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="h-[var(--control-height-md)] w-full rounded-md border border-input-border bg-input ps-9 pe-8 text-base text-input-text placeholder:text-input-placeholder focus-visible:border-input-border-focus focus-visible:outline-none"
+        className="h-[var(--control-height-md)] w-full rounded-lg border border-input-border bg-input ps-9 pe-8 text-base text-input-text placeholder:text-input-placeholder focus-visible:border-input-border-focus focus-visible:outline-none"
       />
       {value ? (
         <button

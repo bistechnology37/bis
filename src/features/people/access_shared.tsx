@@ -151,7 +151,7 @@ export function Tabs({ tabs, default_value }: { tabs: TabItem[]; default_value?:
           <RadixTabs.Trigger
             key={tab.value}
             value={tab.value}
-            className="-mb-px whitespace-nowrap rounded-t-sm border-b-2 border-transparent px-3 py-2 text-sm font-medium text-fg-secondary outline-none hover:text-fg focus-visible:shadow-[var(--focus-ring)] data-[state=active]:border-brand data-[state=active]:text-fg"
+            className="font-heading -mb-px whitespace-nowrap rounded-t-sm border-b-2 border-transparent px-3 py-2 text-sm tracking-normal text-fg-secondary outline-none hover:text-fg focus-visible:shadow-[var(--focus-ring)] data-[state=active]:border-accent data-[state=active]:text-fg"
           >
             {tab.label}
           </RadixTabs.Trigger>

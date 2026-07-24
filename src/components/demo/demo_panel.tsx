@@ -67,8 +67,6 @@ export function DemoPanel() {
   const sign_in_as = use_session_store((s) => s.sign_in_as);
   const session = use_session_store((s) => s.session);
 
-  const theme = use_theme_store((s) => s.theme);
-  const set_theme = use_theme_store((s) => s.set_theme);
   const language = use_theme_store((s) => s.language);
   const set_language = use_theme_store((s) => s.set_language);
   const direction = use_theme_store((s) => s.direction);
@@ -142,12 +140,8 @@ export function DemoPanel() {
             </Section>
 
             <Section title="Appearance">
-              <Row label="Theme">
-                <select className={SELECT_CLASS} value={theme} onChange={(e) => set_theme(e.target.value as 'light' | 'dark')}>
-                  <option value="light">Light</option>
-                  <option value="dark">Dark</option>
-                </select>
-              </Row>
+              {/* Theme control temporarily hidden — the approved UI kit ships no
+                  dark palette. Re-enable when a dark palette is approved. */}
               <Row label="Language">
                 <select className={SELECT_CLASS} value={language} onChange={(e) => set_language(e.target.value as LocaleCode)}>
                   {LANGUAGES.map((l) => (

@@ -1,5 +1,10 @@
 import type { Metadata } from 'next';
-import { IBM_Plex_Sans, IBM_Plex_Mono, Noto_Sans_Arabic } from 'next/font/google';
+import {
+  IBM_Plex_Sans,
+  IBM_Plex_Mono,
+  Noto_Sans_Arabic,
+  Roboto_Condensed,
+} from 'next/font/google';
 import './globals.css';
 import { AppProviders } from '@/components/providers/app_providers';
 import { ThemeInitScript } from '@/components/providers/theme_init_script';
@@ -27,6 +32,15 @@ const noto_arabic = Noto_Sans_Arabic({
   display: 'swap',
 });
 
+// Approved kit display/control face — used for headings, buttons, nav, tabs
+// and table headers via the --font-family-heading bridge in globals.css.
+const roboto_condensed = Roboto_Condensed({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  variable: '--font-roboto-condensed',
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
   title: {
     default: 'BIS ERP — Enterprise Platform',
@@ -43,7 +57,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       dir="ltr"
       data-theme="light"
       suppressHydrationWarning
-      className={`${plex_sans.variable} ${plex_mono.variable} ${noto_arabic.variable} h-full`}
+      className={`${plex_sans.variable} ${plex_mono.variable} ${noto_arabic.variable} ${roboto_condensed.variable} h-full`}
     >
       <head>
         <ThemeInitScript />

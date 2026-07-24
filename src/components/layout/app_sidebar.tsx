@@ -56,7 +56,7 @@ export function AppSidebar({ is_collapsed }: { is_collapsed: boolean }) {
                       aria-current={active ? 'page' : undefined}
                       onClick={(e) => item.is_future && e.preventDefault()}
                       className={cn(
-                        'group relative flex h-[var(--shell-nav-item-height)] items-center gap-2.5 rounded-md px-2.5 text-sm transition-colors',
+                        'font-heading group relative flex h-[var(--shell-nav-item-height)] items-center gap-2.5 rounded-lg px-2.5 text-sm tracking-normal transition-colors',
                         active
                           ? 'bg-nav-active text-nav-text-active'
                           : 'text-nav-text hover:bg-nav-hover hover:text-nav-text-active',

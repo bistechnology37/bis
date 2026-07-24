@@ -1,6 +1,6 @@
 import { cn } from '@/lib/cn';
 
-// Wordmark: a teal-accented monogram tile + "BIS ERP". Uses currentColor so it
+// Wordmark: a gold-accented monogram tile + "BIS ERP". Uses currentColor so it
 // adapts to light/dark and on-dark (nav) contexts.
 export function AppLogo({
   variant = 'default',

@@ -13,7 +13,7 @@ export interface TextInputProps extends InputHTMLAttributes<HTMLInputElement> {
 }
 
 export const INPUT_BASE =
-  'h-[var(--control-height-lg)] w-full rounded-md border bg-input px-3 text-base text-input-text placeholder:text-input-placeholder transition-colors disabled:cursor-not-allowed disabled:bg-input-disabled disabled:text-fg-disabled';
+  'h-[var(--control-height-lg)] w-full rounded-lg border bg-input px-3 text-base text-input-text placeholder:text-input-placeholder transition-colors disabled:cursor-not-allowed disabled:bg-input-disabled disabled:text-fg-disabled';
 
 export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(function TextInput(
   { start_adornment, end_adornment, has_error, is_ltr_field, className, ...props },
@@ -45,7 +45,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(function T
   return (
     <div
       className={cn(
-        'flex h-[var(--control-height-lg)] w-full items-center gap-2 rounded-md border bg-input px-3 transition-colors focus-within:outline-none',
+        'flex h-[var(--control-height-lg)] w-full items-center gap-2 rounded-lg border bg-input px-3 transition-colors focus-within:outline-none',
         invalid
           ? 'border-input-border-error focus-within:shadow-[var(--focus-ring-error)]'
           : 'border-input-border hover:border-input-border-hover focus-within:border-input-border-focus',

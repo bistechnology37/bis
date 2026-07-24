@@ -27,9 +27,9 @@ const VARIANTS: Record<ButtonVariant, string> = {
 };
 
 const SIZES: Record<ButtonSize, string> = {
-  sm: 'h-[var(--control-height-sm)] px-3 text-sm gap-1.5 rounded-md',
+  sm: 'h-[var(--control-height-sm)] px-3 text-sm gap-1.5 rounded-lg',
   md: 'h-[var(--control-height-md)] px-3.5 text-base gap-2 rounded-md',
-  lg: 'h-[var(--control-height-lg)] px-4 text-base gap-2 rounded-md',
+  lg: 'h-[var(--control-height-lg)] px-4 text-base gap-2 rounded-lg',
 };
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -70,7 +70,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       {...(as_child ? {} : { type, disabled: is_disabled })}
       aria-busy={is_loading || undefined}
       className={cn(
-        'relative inline-flex select-none items-center justify-center whitespace-nowrap font-medium transition-colors',
+        'relative inline-flex select-none items-center justify-center whitespace-nowrap transition-colors',
+        // Approved kit: buttons use the condensed heading face; links stay body.
+        variant === 'link' ? 'font-medium' : 'font-heading',
         'focus-visible:outline-none disabled:pointer-events-none disabled:opacity-60',
         variant !== 'link' && SIZES[size],
         VARIANTS[variant],

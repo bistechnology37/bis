@@ -21,7 +21,7 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function 
       {...aria}
       {...props}
       className={cn(
-        'w-full rounded-md border bg-input p-3 text-base text-input-text placeholder:text-input-placeholder transition-colors focus-visible:outline-none disabled:bg-input-disabled',
+        'w-full rounded-lg border bg-input p-3 text-base text-input-text placeholder:text-input-placeholder transition-colors focus-visible:outline-none disabled:bg-input-disabled',
         invalid
           ? 'border-input-border-error focus-visible:shadow-[var(--focus-ring-error)]'
           : 'border-input-border hover:border-input-border-hover focus-visible:border-input-border-focus',
