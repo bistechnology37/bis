@@ -212,17 +212,15 @@
    This extends (does not replace) the token font intent.
    ------------------------------------------------------------ */
 :root {
-  --font-family-sans: var(--font-plex-sans), 'IBM Plex Sans', system-ui, sans-serif;
+  --font-family-sans: var(--font-inter), system-ui, sans-serif;
   --font-family-mono: var(--font-plex-mono), 'IBM Plex Mono', ui-monospace, monospace;
-  /* Approved kit heading/control face: Roboto Condensed. Arabic keeps Noto
-     (Roboto Condensed has no Arabic) so RTL headings stay legible. */
-  --font-family-heading: var(--font-roboto-condensed), 'IBM Plex Sans', system-ui, sans-serif;
+  /* Headings/controls share the Inter family (bold weight applied per element).
+     Arabic keeps Noto so RTL headings stay legible. */
+  --font-family-heading: var(--font-inter), system-ui, sans-serif;
 }
 [dir='rtl'] {
-  --font-family-sans: var(--font-noto-arabic), var(--font-plex-sans), 'IBM Plex Sans',
-    system-ui, sans-serif;
-  --font-family-heading: var(--font-noto-arabic), var(--font-roboto-condensed), system-ui,
-    sans-serif;
+  --font-family-sans: var(--font-noto-arabic), var(--font-inter), system-ui, sans-serif;
+  --font-family-heading: var(--font-noto-arabic), var(--font-inter), system-ui, sans-serif;
 }
 
 /* ------------------------------------------------------------
@@ -260,16 +258,16 @@
   h4 {
     font-family: var(--font-family-heading);
     font-weight: 700;
-    letter-spacing: var(--letter-spacing-normal);
+    letter-spacing: var(--letter-spacing-tight);
     text-wrap: balance;
   }
 
-  /* Control/label typography that must match the kit's condensed headings:
-     buttons, navigation, tabs and table headers. Applied via .font-heading. */
+  /* Control/label typography: buttons, navigation, tabs and table headers.
+     Semibold Inter with normal tracking reads cleaner than the old wide track. */
   .font-heading {
     font-family: var(--font-family-heading);
-    font-weight: 700;
-    letter-spacing: var(--letter-spacing-wide);
+    font-weight: 600;
+    letter-spacing: var(--letter-spacing-normal);
   }
 
   p {

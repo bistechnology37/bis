@@ -1,20 +1,16 @@
 import type { Metadata } from 'next';
-import {
-  IBM_Plex_Sans,
-  IBM_Plex_Mono,
-  Noto_Sans_Arabic,
-  Roboto_Condensed,
-} from 'next/font/google';
+import { Inter, IBM_Plex_Mono, Noto_Sans_Arabic } from 'next/font/google';
 import './globals.css';
 import { AppProviders } from '@/components/providers/app_providers';
 import { ThemeInitScript } from '@/components/providers/theme_init_script';
 
-// Token font stacks are self-hosted through next/font and bridged to the
-// token family names in globals.css. Arabic loads for the RTL font swap.
-const plex_sans = IBM_Plex_Sans({
+// Inter is the primary UI typeface (body + headings/controls), self-hosted via
+// next/font and bridged to the token family names in globals.css. IBM Plex Mono
+// stays for numeric/code; Noto Sans Arabic loads for the RTL font swap.
+const inter = Inter({
   subsets: ['latin', 'latin-ext'],
   weight: ['400', '500', '600', '700'],
-  variable: '--font-plex-sans',
+  variable: '--font-inter',
   display: 'swap',
 });
 
@@ -29,15 +25,6 @@ const noto_arabic = Noto_Sans_Arabic({
   subsets: ['arabic'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-noto-arabic',
-  display: 'swap',
-});
-
-// Approved kit display/control face — used for headings, buttons, nav, tabs
-// and table headers via the --font-family-heading bridge in globals.css.
-const roboto_condensed = Roboto_Condensed({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-roboto-condensed',
   display: 'swap',
 });
 
@@ -57,7 +44,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       dir="ltr"
       data-theme="light"
       suppressHydrationWarning
-      className={`${plex_sans.variable} ${plex_mono.variable} ${noto_arabic.variable} ${roboto_condensed.variable} h-full`}
+      className={`${inter.variable} ${plex_mono.variable} ${noto_arabic.variable} h-full`}
     >
       <head>
         <ThemeInitScript />
