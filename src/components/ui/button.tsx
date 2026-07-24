@@ -70,9 +70,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       {...(as_child ? {} : { type, disabled: is_disabled })}
       aria-busy={is_loading || undefined}
       className={cn(
-        'relative inline-flex select-none items-center justify-center whitespace-nowrap transition-colors',
-        // Approved kit: buttons use the condensed heading face; links stay body.
-        variant === 'link' ? 'font-medium' : 'font-heading',
+        'relative inline-flex select-none items-center justify-center whitespace-nowrap font-medium transition-colors',
         'focus-visible:outline-none disabled:pointer-events-none disabled:opacity-60',
         variant !== 'link' && SIZES[size],
         VARIANTS[variant],
