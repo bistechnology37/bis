@@ -66,7 +66,7 @@ export function OnboardingStepShell({
       </div>
 
       {!hide_next || back_href || on_back ? (
-        <div className="sticky bottom-0 z-[1050] -mx-4 mt-2 flex items-center justify-between gap-3 border-t border-stroke bg-canvas/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-xl sm:border sm:bg-surface sm:px-4 sm:shadow-card">
+        <div className="sticky bottom-0 z-[1050] -mx-4 mt-2 flex items-center justify-between gap-3 border-t border-stroke bg-canvas/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-xl sm:border sm:bg-surface sm:px-4">
           {back_href || on_back ? (
             <Button
               variant="ghost"

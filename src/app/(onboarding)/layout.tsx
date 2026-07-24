@@ -67,7 +67,7 @@ export default function OnboardingLayout({ children }: { children: ReactNode }) 
           <aside className="hidden w-64 shrink-0 lg:block">
             {draft ? (
               // One cohesive rail card: progress stepper + a reassurance footer.
-              <div className="sticky top-24 overflow-hidden rounded-xl border border-stroke bg-surface shadow-card">
+              <div className="sticky top-24 overflow-hidden rounded-xl border border-stroke bg-surface">
                 <div className="p-5">
                   <OnboardingStepper current={current_step} step_states={draft.step_states} />
                 </div>
