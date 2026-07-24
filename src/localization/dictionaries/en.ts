@@ -99,6 +99,8 @@ export const EN = {
 
   // Auth
   'auth.login_title': 'Sign in to BIS ERP',
+  'auth.welcome_back': 'Welcome back',
+  'auth.secure_signin': 'Secure enterprise sign-in',
   'auth.signup_title': 'Create your administrator account',
   'auth.email': 'Email address',
   'auth.password': 'Password',

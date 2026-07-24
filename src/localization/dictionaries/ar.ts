@@ -96,6 +96,8 @@ export const AR: Record<TranslationKey, string> = {
   'packages.get_started': 'ابدأ الآن',
 
   'auth.login_title': 'تسجيل الدخول إلى BIS ERP',
+  'auth.welcome_back': 'مرحباً بعودتك',
+  'auth.secure_signin': 'دخول مؤسسي آمن',
   'auth.signup_title': 'إنشاء حساب المسؤول',
   'auth.email': 'البريد الإلكتروني',
   'auth.password': 'كلمة المرور',

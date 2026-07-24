@@ -1,11 +1,19 @@
+'use client';
+
 import type { ReactNode } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { ShieldCheck, Globe2, Layers } from 'lucide-react';
 import { AppLogo } from '@/components/ui/app_logo';
 
-// Split auth layout: a restrained brand gradient hero (allowed decorative area)
-// beside the form. The hero collapses on small screens.
+// Auth chrome. Login owns a full-bleed branded scene of its own; the remaining
+// auth pages (signup, password recovery) use the split brand-hero layout.
 export default function AuthLayout({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  if (pathname === '/login') {
+    return <>{children}</>;
+  }
+
   return (
     <div className="flex min-h-dvh bg-canvas">
       <aside
