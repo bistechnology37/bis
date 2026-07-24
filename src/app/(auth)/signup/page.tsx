@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
@@ -140,70 +140,85 @@ export default function SignupPage() {
         </Alert>
       ) : null}
 
-      <form onSubmit={handleSubmit(on_submit)} className="mt-6 flex flex-col gap-4" noValidate>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <FormField label={t('ob.account.first_name')} is_required error={errors.first_name?.message}>
-            <TextInput autoComplete="given-name" {...register('first_name')} />
-          </FormField>
-          <FormField label={t('ob.account.last_name')} is_required error={errors.last_name?.message}>
-            <TextInput autoComplete="family-name" {...register('last_name')} />
-          </FormField>
-        </div>
-        <FormField label={t('ob.account.middle_name')} hint={t('common.optional')} error={errors.middle_name?.message}>
-          <TextInput autoComplete="additional-name" {...register('middle_name')} />
-        </FormField>
+      {/* Single sign-on first — the fastest path for enterprise accounts. */}
+      <div className="mt-6 flex flex-col items-center gap-3 rounded-xl border border-stroke bg-surface-subtle px-4 py-5">
+        <p className="font-heading text-sm text-fg">{t('auth.sso')}</p>
+        <SocialButtons
+          onComplete={(identity) => {
+            setValue('first_name', identity.first_name);
+            setValue('last_name', identity.last_name);
+            setValue('email', identity.email);
+          }}
+        />
+      </div>
 
-        <FormField label={t('auth.email')} is_required error={errors.email?.message}>
-          <TextInput type="email" autoComplete="email" is_ltr_field placeholder="you@company.com" {...register('email')} />
-        </FormField>
-        <FormField label={t('ob.account.username')} hint={t('common.optional')} error={errors.username?.message}>
-          <TextInput autoComplete="username" is_ltr_field {...register('username')} />
-        </FormField>
+      <AuthDivider label={t('auth.or_email')} />
 
-        <FormField label={t('ob.account.mobile')} is_required error={errors.mobile_number?.message}>
-          <div className="flex gap-2">
-            <select
-              aria-label="Country code"
-              className="h-[var(--control-height-lg)] w-28 shrink-0 rounded-md border border-input-border bg-input px-2 text-base text-input-text focus-visible:outline-none"
-              {...register('mobile_country_code')}
-            >
-              {COUNTRIES.map((c) => (
-                <option key={c.code} value={c.dial_code}>
-                  {c.code} {c.dial_code}
-                </option>
-              ))}
-            </select>
-            <TextInput type="tel" is_ltr_field placeholder="50 123 4567" className="flex-1" {...register('mobile_number')} />
+      <form onSubmit={handleSubmit(on_submit)} className="flex flex-col gap-6" noValidate>
+        <FormSection title={t('ob.account.section_identity')}>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <FormField label={t('ob.account.first_name')} is_required error={errors.first_name?.message}>
+              <TextInput autoComplete="given-name" {...register('first_name')} />
+            </FormField>
+            <FormField label={t('ob.account.last_name')} is_required error={errors.last_name?.message}>
+              <TextInput autoComplete="family-name" {...register('last_name')} />
+            </FormField>
           </div>
-        </FormField>
+          <FormField label={t('ob.account.middle_name')} hint={t('common.optional')} error={errors.middle_name?.message}>
+            <TextInput autoComplete="additional-name" {...register('middle_name')} />
+          </FormField>
+        </FormSection>
 
-        <FormField label={t('auth.password')} is_required error={errors.password?.message}>
-          <PasswordInput autoComplete="new-password" {...register('password')} />
-        </FormField>
-        <PasswordPolicyHints value={watch('password')} />
-        <FormField label={t('auth.confirm_password')} is_required error={errors.confirm_password?.message}>
-          <PasswordInput autoComplete="new-password" {...register('confirm_password')} />
-        </FormField>
+        <FormSection title={t('ob.account.section_signin')}>
+          <FormField label={t('auth.email')} is_required error={errors.email?.message}>
+            <TextInput type="email" autoComplete="email" is_ltr_field placeholder="you@company.com" {...register('email')} />
+          </FormField>
+          <FormField label={t('ob.account.username')} hint={t('common.optional')} error={errors.username?.message}>
+            <TextInput autoComplete="username" is_ltr_field {...register('username')} />
+          </FormField>
+          <FormField label={t('auth.password')} is_required error={errors.password?.message}>
+            <PasswordInput autoComplete="new-password" {...register('password')} />
+          </FormField>
+          <PasswordPolicyHints value={watch('password')} />
+          <FormField label={t('auth.confirm_password')} is_required error={errors.confirm_password?.message}>
+            <PasswordInput autoComplete="new-password" {...register('confirm_password')} />
+          </FormField>
+        </FormSection>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          <FormField label={t('ob.account.country')} is_required error={errors.country?.message}>
+        <FormSection title={t('ob.account.section_contact')}>
+          <FormField label={t('ob.account.mobile')} is_required error={errors.mobile_number?.message}>
+            <div className="flex gap-2">
+              <select
+                aria-label="Country code"
+                className="h-[var(--control-height-lg)] w-28 shrink-0 rounded-lg border border-input-border bg-input px-2 text-base text-input-text focus-visible:outline-none"
+                {...register('mobile_country_code')}
+              >
+                {COUNTRIES.map((c) => (
+                  <option key={c.code} value={c.dial_code}>
+                    {c.code} {c.dial_code}
+                  </option>
+                ))}
+              </select>
+              <TextInput type="tel" is_ltr_field placeholder="50 123 4567" className="flex-1" {...register('mobile_number')} />
+            </div>
+          </FormField>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <FormField label={t('ob.account.country')} is_required error={errors.country?.message}>
+              <Select options={COUNTRIES.map((c) => ({ value: c.code, label: c.name }))} {...register('country')} />
+            </FormField>
+            <FormField label={t('ob.account.city')} is_required error={errors.city?.message}>
+              <TextInput autoComplete="address-level2" {...register('city')} />
+            </FormField>
+          </div>
+          <FormField label={t('ob.account.preferred_language')} is_required error={errors.preferred_language?.message}>
             <Select
-              options={COUNTRIES.map((c) => ({ value: c.code, label: c.name }))}
-              {...register('country')}
+              options={LANGUAGES.map((l) => ({ value: l.code, label: `${l.name} — ${l.native_name}` }))}
+              {...register('preferred_language')}
             />
           </FormField>
-          <FormField label={t('ob.account.city')} is_required error={errors.city?.message}>
-            <TextInput autoComplete="address-level2" {...register('city')} />
-          </FormField>
-        </div>
-        <FormField label={t('ob.account.preferred_language')} is_required error={errors.preferred_language?.message}>
-          <Select
-            options={LANGUAGES.map((l) => ({ value: l.code, label: `${l.name} — ${l.native_name}` }))}
-            {...register('preferred_language')}
-          />
-        </FormField>
+        </FormSection>
 
-        <div className="flex flex-col gap-3 pt-1">
+        <div className="flex flex-col gap-3">
           <Checkbox
             id="terms"
             checked={watch('terms_accepted')}
@@ -221,19 +236,10 @@ export default function SignupPage() {
           />
         </div>
 
-        <Button type="submit" is_full_width is_loading={is_submitting}>
+        <Button type="submit" size="lg" is_full_width is_loading={is_submitting}>
           {t('auth.sign_up')}
         </Button>
       </form>
-
-      <AuthDivider />
-      <SocialButtons
-        onComplete={(identity) => {
-          setValue('first_name', identity.first_name);
-          setValue('last_name', identity.last_name);
-          setValue('email', identity.email);
-        }}
-      />
 
       <p className="mt-6 text-center text-sm text-fg-secondary">
         {t('auth.have_account')}{' '}
@@ -242,5 +248,18 @@ export default function SignupPage() {
         </Link>
       </p>
     </div>
+  );
+}
+
+// Light section grouping for the long registration form — improves scannability.
+function FormSection({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="flex flex-col gap-4">
+      <div className="flex items-center gap-3">
+        <span className="font-heading text-2xs uppercase tracking-wider text-fg-tertiary">{title}</span>
+        <span className="h-px flex-1 bg-stroke-subtle" />
+      </div>
+      {children}
+    </section>
   );
 }

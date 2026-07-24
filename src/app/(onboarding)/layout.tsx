@@ -3,6 +3,7 @@
 import { useEffect, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
+import { RefreshCcw, LifeBuoy } from 'lucide-react';
 import { AppLogo } from '@/components/ui/app_logo';
 import { Button } from '@/components/ui/button';
 import { OnboardingStepper } from '@/components/onboarding/onboarding_stepper';
@@ -61,23 +62,43 @@ export default function OnboardingLayout({ children }: { children: ReactNode }) 
         </div>
       </header>
 
-      <div className="mx-auto flex w-full max-w-[1100px] flex-1 gap-10 px-4 py-8 sm:px-6">
+      <div className="mx-auto flex w-full max-w-[1120px] flex-1 gap-10 px-4 py-8 sm:px-6">
         {!is_full_bleed ? (
-          <aside className="hidden w-56 shrink-0 lg:block">
-            <div className="sticky top-24">
+          <aside className="hidden w-60 shrink-0 lg:block">
+            <div className="sticky top-24 flex flex-col gap-5">
               {draft ? (
-                <OnboardingStepper current={current_step} step_states={draft.step_states} />
+                <div className="rounded-xl border border-stroke bg-surface p-5 shadow-card">
+                  <OnboardingStepper current={current_step} step_states={draft.step_states} />
+                </div>
               ) : null}
+
+              {/* Reassurance: autosave + support, calms a long enterprise flow. */}
+              <div className="rounded-xl border border-stroke bg-surface-subtle p-4">
+                <div className="flex items-start gap-2.5">
+                  <RefreshCcw className="mt-0.5 size-4 shrink-0 text-accent-text" aria-hidden />
+                  <p className="text-xs text-fg-secondary">{t('save.autosave_note')}</p>
+                </div>
+                <div className="mt-3 flex items-center gap-2 border-t border-stroke-subtle pt-3">
+                  <LifeBuoy className="size-4 shrink-0 text-fg-tertiary" aria-hidden />
+                  <span className="text-xs text-fg-tertiary">{t('save.need_help')}</span>
+                  <a
+                    href="#"
+                    className="ms-auto text-xs font-medium text-fg-link hover:text-fg-link-hover"
+                  >
+                    {t('save.contact_support')}
+                  </a>
+                </div>
+              </div>
             </div>
           </aside>
         ) : null}
         <main className="min-w-0 flex-1">
           {!is_full_bleed && draft ? (
-            <div className="mb-5 lg:hidden">
+            <div className="mb-5 rounded-xl border border-stroke bg-surface p-4 lg:hidden">
               <OnboardingStepper current={current_step} step_states={draft.step_states} />
             </div>
           ) : null}
-          {children}
+          <div className="mx-auto w-full max-w-[680px] lg:mx-0 lg:max-w-none">{children}</div>
         </main>
       </div>
     </div>

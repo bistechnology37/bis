@@ -41,7 +41,7 @@ export const authentication_service = {
   // Social sign-in placeholders: simulate identity retrieval, returning the
   // profile fields a provider would hand back so the UI can collect the rest.
   async social_identity(
-    provider: 'google' | 'apple' | 'facebook' | 'sso',
+    provider: 'google' | 'apple' | 'facebook' | 'sso' | 'microsoft',
   ): Promise<Result<{ email: string; first_name: string; last_name: string; provider: string }>> {
     return mock_call(
       () => ({

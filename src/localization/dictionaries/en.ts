@@ -113,7 +113,11 @@ export const EN = {
   'auth.continue_apple': 'Continue with Apple',
   'auth.continue_facebook': 'Continue with Facebook',
   'auth.continue_sso': 'Continue with SSO',
+  'auth.continue_microsoft': 'Continue with Microsoft',
+  'auth.sso': 'Single sign-on',
+  'auth.sso_hint': 'Use your organization’s Microsoft account',
   'auth.or': 'or',
+  'auth.or_email': 'or sign up with email',
   'auth.reset_title': 'Reset your password',
   'auth.reset_send': 'Send reset link',
   'auth.reset_sent': 'Check your inbox',
@@ -147,6 +151,9 @@ export const EN = {
   'ob.account.terms': 'I accept the Terms of Service and Privacy Policy',
   'ob.account.marketing': 'Send me product updates and announcements',
   'ob.account.exists': 'An account with this email already exists',
+  'ob.account.section_identity': 'Your name',
+  'ob.account.section_signin': 'Sign-in details',
+  'ob.account.section_contact': 'Contact & region',
 
   'ob.verify.title': 'Verify your email',
   'ob.verify.sent_to': 'We sent a verification link to',
@@ -222,6 +229,9 @@ export const EN = {
   'save.offline': 'You’re offline — changes are kept locally and will sync later.',
   'save.unsaved': 'You have unsaved changes',
   'save.resume_title': 'Resume your setup',
+  'save.autosave_note': 'Your progress saves automatically — you can leave and resume anytime.',
+  'save.need_help': 'Need a hand?',
+  'save.contact_support': 'Contact support',
 
   // States
   'state.empty_title': 'Nothing here yet',

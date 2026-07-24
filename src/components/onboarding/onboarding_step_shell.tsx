@@ -5,11 +5,13 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useTranslation } from '@/localization/i18n';
 
-// Consistent step scaffold: heading, body, and a sticky action bar. The bar
-// sticks to the viewport bottom on mobile so it clears the on-screen keyboard.
+// Consistent step scaffold: an optional eyebrow, heading, body, and a refined
+// action bar. The bar sticks to the viewport bottom on mobile so it clears the
+// on-screen keyboard; on desktop it reads as a framed footer.
 export function OnboardingStepShell({
   title,
   description,
+  eyebrow,
   children,
   back_href,
   on_back,
@@ -22,6 +24,7 @@ export function OnboardingStepShell({
 }: {
   title: string;
   description?: string;
+  eyebrow?: string;
   children: ReactNode;
   back_href?: string;
   on_back?: () => void;
@@ -37,7 +40,10 @@ export function OnboardingStepShell({
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-2xl font-semibold text-fg">{title}</h1>
+        {eyebrow ? (
+          <p className="font-heading text-2xs uppercase tracking-wider text-accent-text">{eyebrow}</p>
+        ) : null}
+        <h1 className="mt-1 text-2xl font-semibold text-fg">{title}</h1>
         {description ? <p className="mt-1.5 text-sm text-fg-secondary">{description}</p> : null}
       </div>
 
@@ -47,16 +53,29 @@ export function OnboardingStepShell({
       </div>
 
       {!hide_next || back_href || on_back ? (
-        <div className="sticky bottom-0 -mx-4 mt-2 flex items-center justify-between gap-3 border-t border-stroke bg-canvas/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-lg sm:border sm:px-4">
+        <div className="sticky bottom-0 z-[1050] -mx-4 mt-2 flex items-center justify-between gap-3 border-t border-stroke bg-canvas/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-xl sm:border sm:bg-surface sm:px-4 sm:shadow-card">
           {back_href || on_back ? (
-            <Button variant="ghost" onClick={on_back} as_child={Boolean(back_href)} start_icon={<ArrowLeft className="size-4 rtl-flip" />}>
-              {back_href ? <a href={back_href}>{t('common.back')}</a> : t('common.back')}
+            <Button
+              variant="ghost"
+              onClick={on_back}
+              as_child={Boolean(back_href)}
+              start_icon={back_href ? undefined : <ArrowLeft className="size-4 rtl-flip" />}
+            >
+              {back_href ? (
+                <a href={back_href}>
+                  <ArrowLeft className="size-4 rtl-flip" />
+                  {t('common.back')}
+                </a>
+              ) : (
+                t('common.back')
+              )}
             </Button>
           ) : (
             <span />
           )}
           {!hide_next ? (
             <Button
+              size="lg"
               onClick={on_next}
               disabled={next_disabled}
               is_loading={is_next_loading}
