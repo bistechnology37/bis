@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Sun, Moon, Globe } from 'lucide-react';
+import { Globe } from 'lucide-react';
 import * as RadixPopover from '@radix-ui/react-popover';
 import { AppLogo } from '@/components/ui/app_logo';
 import { Button } from '@/components/ui/button';
@@ -15,8 +15,6 @@ import { cn } from '@/lib/cn';
 // Marketing / auth header used across the public + onboarding surfaces.
 export function PublicHeader({ show_auth = true }: { show_auth?: boolean }) {
   const { t } = useTranslation();
-  const theme = use_theme_store((s) => s.theme);
-  const toggle_theme = use_theme_store((s) => s.toggle_theme);
   const language = use_theme_store((s) => s.language);
   const set_language = use_theme_store((s) => s.set_language);
 
@@ -36,11 +34,7 @@ export function PublicHeader({ show_auth = true }: { show_auth?: boolean }) {
         </nav>
 
         <div className="ms-auto flex items-center gap-1">
-          <IconButton
-            label={t('shell.theme')}
-            onClick={toggle_theme}
-            icon={theme === 'light' ? <Moon className="size-5" /> : <Sun className="size-5" />}
-          />
+          {/* Theme toggle temporarily hidden — the approved UI kit has no dark palette. */}
           <RadixPopover.Root>
             <RadixPopover.Trigger asChild>
               <IconButton label={t('shell.language')} icon={<Globe className="size-5" />} />
@@ -71,7 +65,7 @@ export function PublicHeader({ show_auth = true }: { show_auth?: boolean }) {
                 <Link href="/login">{t('auth.sign_in')}</Link>
               </Button>
               <Button size="sm" as_child>
-                <Link href="/packages">{t('packages.get_started')}</Link>
+                <Link href="/signup">{t('packages.get_started')}</Link>
               </Button>
             </>
           ) : null}
