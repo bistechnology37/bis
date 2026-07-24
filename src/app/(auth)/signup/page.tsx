@@ -140,9 +140,8 @@ export default function SignupPage() {
         </Alert>
       ) : null}
 
-      {/* Single sign-on first — the fastest path for enterprise accounts. */}
-      <div className="mt-6 flex flex-col items-center gap-3 rounded-xl border border-stroke bg-surface-subtle px-4 py-5">
-        <p className="font-heading text-sm text-fg">{t('auth.sso')}</p>
+      {/* Single sign-on first — inline, no card box (consistent auth forms). */}
+      <div className="mt-6 flex flex-col items-center gap-3">
         <SocialButtons
           onComplete={(identity) => {
             setValue('first_name', identity.first_name);
