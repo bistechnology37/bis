@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Pencil, AlertTriangle } from 'lucide-react';
 import { OnboardingStepShell } from '@/components/onboarding/onboarding_step_shell';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { DescriptionList } from '@/components/data/description_list';
 import { Alert } from '@/components/feedback/alert';
 import { Badge } from '@/components/ui/badge';
@@ -18,18 +17,18 @@ import type { Package } from '@/types';
 function ReviewSection({ title, href, children, needs_attention }: { title: string; href: string; children: React.ReactNode; needs_attention?: boolean }) {
   const { t } = useTranslation();
   return (
-    <Card>
-      <CardHeader className="flex-row items-center justify-between">
-        <CardTitle className="flex items-center gap-2">
+    <section className="flex flex-col gap-3">
+      <div className="flex items-center justify-between gap-3 border-b border-stroke-subtle pb-2">
+        <h3 className="flex items-center gap-2 text-base font-semibold tracking-tight text-fg">
           {title}
           {needs_attention ? <Badge tone="warning">{t('ob.review.needs_attention')}</Badge> : null}
-        </CardTitle>
+        </h3>
         <Link href={href} className="inline-flex items-center gap-1 text-sm font-medium text-fg-link hover:underline">
           <Pencil className="size-3.5" aria-hidden /> {t('common.edit')}
         </Link>
-      </CardHeader>
-      <CardContent>{children}</CardContent>
-    </Card>
+      </div>
+      {children}
+    </section>
   );
 }
 
@@ -66,7 +65,6 @@ export default function ReviewStep() {
 
   return (
     <OnboardingStepShell
-      variant="plain"
       title={t('ob.review.title')}
       description={t('ob.review.subtitle')}
       back_href="/onboarding/localization"
@@ -74,7 +72,7 @@ export default function ReviewStep() {
       next_disabled={missing.length > 0}
       next_label={t('common.continue')}
     >
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-7">
         {missing.length > 0 ? (
           <Alert tone="warning" title="Some steps need attention">
             <ul className="mt-1 list-inside list-disc">

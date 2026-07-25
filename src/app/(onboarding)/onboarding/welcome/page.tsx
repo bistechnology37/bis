@@ -4,7 +4,6 @@ import { useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { PartyPopper, Check, Building2, GitBranch, Boxes, UserPlus, ShieldCheck, CalendarClock, Lock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { useTranslation } from '@/localization/i18n';
 import { use_onboarding_store } from '@/state/onboarding_store';
@@ -60,20 +59,18 @@ export default function WelcomeStep() {
         <p className="mt-2 text-sm text-fg-secondary">{t('ob.welcome.subtitle')}</p>
       </div>
 
-      <Card className="mt-8">
-        <CardContent className="grid gap-4 sm:grid-cols-2">
-          <Info label="Organization" value={org_name} code={codes.org} />
-          <Info label="First company" value={company_name} code={codes.company} />
-          <div className="flex flex-col gap-1">
-            <span className="text-xs font-medium uppercase tracking-wide text-fg-tertiary">Subscription</span>
-            <span><Badge tone="success" with_dot>Active</Badge></span>
-          </div>
-          <div className="flex flex-col gap-1">
-            <span className="text-xs font-medium uppercase tracking-wide text-fg-tertiary">Your roles</span>
-            <span className="text-sm text-fg">Organization Owner · Company Manager</span>
-          </div>
-        </CardContent>
-      </Card>
+      <div className="mt-8 grid gap-5 border-y border-stroke-subtle py-6 text-start sm:grid-cols-2">
+        <Info label="Organization" value={org_name} code={codes.org} />
+        <Info label="First company" value={company_name} code={codes.company} />
+        <div className="flex flex-col gap-1">
+          <span className="text-xs font-medium uppercase tracking-wide text-fg-tertiary">Subscription</span>
+          <span><Badge tone="success" with_dot>Active</Badge></span>
+        </div>
+        <div className="flex flex-col gap-1">
+          <span className="text-xs font-medium uppercase tracking-wide text-fg-tertiary">Your roles</span>
+          <span className="text-sm text-fg">Organization Owner · Company Manager</span>
+        </div>
+      </div>
 
       <div className="mt-8">
         <h2 className="text-md font-semibold text-fg">{t('ob.welcome.checklist')}</h2>

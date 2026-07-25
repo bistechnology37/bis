@@ -4,7 +4,6 @@ import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Check, ArrowRight, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { useTranslation } from '@/localization/i18n';
 import { use_onboarding_store } from '@/state/onboarding_store';
@@ -49,8 +48,7 @@ export default function ResumePage() {
         Your progress is saved. Continue where you left off, or review completed steps.
       </p>
 
-      <Card className="mt-6">
-        <CardContent className="flex flex-col gap-2">
+      <div className="mt-6 flex flex-col gap-1 border-y border-stroke-subtle py-4">
           {STEPPER_STEPS.map((s) => {
             const state = draft.step_states[s.step];
             const is_done = state === 'complete';
@@ -67,8 +65,7 @@ export default function ResumePage() {
               </div>
             );
           })}
-        </CardContent>
-      </Card>
+      </div>
 
       <div className="mt-6 flex flex-col gap-3">
         <Button is_full_width end_icon={<ArrowRight className="size-4 rtl-flip" />} onClick={() => router.push(next_route)}>

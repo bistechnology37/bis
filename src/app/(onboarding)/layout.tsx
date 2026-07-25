@@ -66,12 +66,10 @@ export default function OnboardingLayout({ children }: { children: ReactNode }) 
         {!is_full_bleed ? (
           <aside className="hidden w-64 shrink-0 lg:block">
             {draft ? (
-              // One cohesive rail card: progress stepper + a reassurance footer.
-              <div className="sticky top-24 overflow-hidden rounded-xl border border-stroke bg-surface">
-                <div className="p-5">
-                  <OnboardingStepper current={current_step} step_states={draft.step_states} />
-                </div>
-                <div className="border-t border-stroke-subtle bg-surface-subtle px-4 py-3.5">
+              // Card-free progress rail: stepper + a reassurance footer.
+              <div className="sticky top-24">
+                <OnboardingStepper current={current_step} step_states={draft.step_states} />
+                <div className="mt-6 border-t border-stroke-subtle pt-4">
                   <div className="flex items-start gap-2.5">
                     <RefreshCcw className="mt-0.5 size-4 shrink-0 text-accent-text" aria-hidden />
                     <p className="text-xs text-fg-secondary">{t('save.autosave_note')}</p>
@@ -93,7 +91,7 @@ export default function OnboardingLayout({ children }: { children: ReactNode }) 
         ) : null}
         <main className="min-w-0 flex-1">
           {!is_full_bleed && draft ? (
-            <div className="mb-5 rounded-xl border border-stroke bg-surface p-4 lg:hidden">
+            <div className="mb-6 border-b border-stroke-subtle pb-5 lg:hidden">
               <OnboardingStepper current={current_step} step_states={draft.step_states} />
             </div>
           ) : null}

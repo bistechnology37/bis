@@ -3,13 +3,13 @@
 import type { ReactNode } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/cn';
 import { useTranslation } from '@/localization/i18n';
 
-// Consistent step scaffold: an optional eyebrow, heading, body, and a refined
-// action bar. The bar sticks to the viewport bottom on mobile so it clears the
-// on-screen keyboard; on desktop it reads as a framed footer.
+// Step scaffold: an optional eyebrow, heading, body, and a sticky action bar.
+// The form body sits directly on the canvas (card-free) to match the auth forms.
+// The action bar sticks to the viewport bottom on mobile so it clears the
+// on-screen keyboard.
 export function OnboardingStepShell({
   title,
   description,
@@ -23,7 +23,6 @@ export function OnboardingStepShell({
   is_next_loading,
   hide_next,
   aside,
-  variant = 'card',
 }: {
   title: string;
   description?: string;
@@ -37,36 +36,26 @@ export function OnboardingStepShell({
   is_next_loading?: boolean;
   hide_next?: boolean;
   aside?: ReactNode;
-  // 'card' wraps the body in a white card (default); 'plain' is for steps that
-  // render their own cards (localization, payment, review) to avoid nesting.
-  variant?: 'card' | 'plain';
 }) {
   const { t } = useTranslation();
-
-  const body =
-    variant === 'card' ? (
-      <Card className="p-5 sm:p-6 lg:min-h-[420px]">{children}</Card>
-    ) : (
-      children
-    );
 
   return (
     <div className="flex flex-col gap-6">
       <div>
         {eyebrow ? (
-          <p className="font-heading text-2xs uppercase tracking-wider text-accent-text">{eyebrow}</p>
+          <p className="text-2xs font-semibold uppercase tracking-wider text-accent-text">{eyebrow}</p>
         ) : null}
         <h1 className="mt-1 text-2xl font-semibold text-fg">{title}</h1>
         {description ? <p className="mt-1.5 text-sm text-fg-secondary">{description}</p> : null}
       </div>
 
       <div className={cn(aside && 'grid gap-6 lg:grid-cols-[1fr_320px]')}>
-        <div className="min-w-0">{body}</div>
+        <div className="min-w-0">{children}</div>
         {aside ? <div className="min-w-0">{aside}</div> : null}
       </div>
 
       {!hide_next || back_href || on_back ? (
-        <div className="sticky bottom-0 z-[1050] -mx-4 mt-2 flex items-center justify-between gap-3 border-t border-stroke bg-canvas/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-xl sm:border sm:bg-surface sm:px-4">
+        <div className="sticky bottom-0 z-[1050] -mx-4 mt-2 flex items-center justify-between gap-3 border-t border-stroke bg-canvas/95 px-4 py-3 backdrop-blur sm:mx-0">
           {back_href || on_back ? (
             <Button
               variant="ghost"

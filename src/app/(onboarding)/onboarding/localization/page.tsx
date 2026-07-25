@@ -3,11 +3,11 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Eye } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { OnboardingStepShell } from '@/components/onboarding/onboarding_step_shell';
 import { FormField } from '@/components/forms/form_field';
 import { Select } from '@/components/forms/select';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Drawer } from '@/components/ui/drawer';
 import { LocalePreviewCard } from '@/features/onboarding/locale_preview';
 import { RtlPreview } from '@/features/onboarding/rtl_preview';
@@ -64,7 +64,6 @@ export default function LocalizationStep() {
 
   return (
     <OnboardingStepShell
-      variant="plain"
       title={t('ob.loc.title')}
       description="Applies to your organization and first company. Each company can override this later."
       back_href="/onboarding/company_contact"
@@ -78,22 +77,20 @@ export default function LocalizationStep() {
         </div>
       }
     >
-      <div className="flex flex-col gap-5">
-        <Card>
-          <CardHeader><CardTitle>Language &amp; direction</CardTitle></CardHeader>
-          <CardContent className="grid gap-4 sm:grid-cols-2">
+      <div className="flex flex-col gap-8">
+        <Section title="Language &amp; direction">
+          <div className="grid gap-4 sm:grid-cols-2">
             <FormField label="Default language">
               <Select options={LANGUAGES.map((l) => ({ value: l.code, label: `${l.name} — ${l.native_name}` }))} value={regional.default_language} onChange={(e) => set_field('default_language', e.target.value)} />
             </FormField>
             <FormField label={t('ob.loc.direction')}>
               <Select options={[{ value: 'ltr', label: 'Left-to-right (LTR)' }, { value: 'rtl', label: 'Right-to-left (RTL)' }]} value={regional.ui_direction} onChange={(e) => set_field('ui_direction', e.target.value as 'ltr' | 'rtl')} />
             </FormField>
-          </CardContent>
-        </Card>
+          </div>
+        </Section>
 
-        <Card>
-          <CardHeader><CardTitle>Date &amp; time</CardTitle></CardHeader>
-          <CardContent className="grid gap-4 sm:grid-cols-2">
+        <Section title="Date &amp; time">
+          <div className="grid gap-4 sm:grid-cols-2">
             <FormField label="Timezone">
               <Select options={TIMEZONES.map((tz) => ({ value: tz, label: tz }))} value={regional.timezone} onChange={(e) => set_field('timezone', e.target.value)} />
             </FormField>
@@ -106,12 +103,11 @@ export default function LocalizationStep() {
             <FormField label="First day of week">
               <Select options={[{ value: 'saturday', label: 'Saturday' }, { value: 'sunday', label: 'Sunday' }, { value: 'monday', label: 'Monday' }]} value={regional.first_day_of_week} onChange={(e) => set_field('first_day_of_week', e.target.value as RegionalSettings['first_day_of_week'])} />
             </FormField>
-          </CardContent>
-        </Card>
+          </div>
+        </Section>
 
-        <Card>
-          <CardHeader><CardTitle>Numbers &amp; currency</CardTitle></CardHeader>
-          <CardContent className="grid gap-4 sm:grid-cols-2">
+        <Section title="Numbers &amp; currency">
+          <div className="grid gap-4 sm:grid-cols-2">
             <FormField label="Currency">
               <Select options={CURRENCIES.map((c) => ({ value: c.code, label: `${c.code} — ${c.name}` }))} value={regional.currency} onChange={(e) => set_field('currency', e.target.value)} />
             </FormField>
@@ -124,25 +120,37 @@ export default function LocalizationStep() {
             <FormField label="Thousands separator">
               <Select options={[{ value: ',', label: 'Comma (,)' }, { value: '.', label: 'Dot (.)' }, { value: ' ', label: 'Space' }, { value: 'none', label: 'None' }]} value={regional.thousands_separator} onChange={(e) => set_field('thousands_separator', e.target.value as RegionalSettings['thousands_separator'])} />
             </FormField>
-          </CardContent>
-        </Card>
+          </div>
+        </Section>
 
-        <Card>
-          <CardHeader><CardTitle>Fiscal calendar</CardTitle></CardHeader>
-          <CardContent className="grid gap-4 sm:grid-cols-2">
+        <Section title="Fiscal calendar">
+          <div className="grid gap-4 sm:grid-cols-2">
             <FormField label="Fiscal year start month">
               <Select options={Array.from({ length: 12 }, (_, i) => ({ value: String(i + 1), label: new Date(2026, i, 1).toLocaleString('en', { month: 'long' }) }))} value={String(regional.fiscal_year_start_month)} onChange={(e) => set_field('fiscal_year_start_month', num(e.target.value))} />
             </FormField>
             <FormField label="Fiscal periods">
               <Select options={[4, 12, 13].map((n) => ({ value: String(n), label: String(n) }))} value={String(regional.fiscal_periods)} onChange={(e) => set_field('fiscal_periods', num(e.target.value))} />
             </FormField>
-          </CardContent>
-        </Card>
+          </div>
+        </Section>
       </div>
 
       <Drawer open={preview_open} onOpenChange={set_preview_open} title={t('ob.loc.preview_rtl')} description="See how the shell mirrors for the selected direction.">
         <RtlPreview direction={regional.ui_direction} language={regional.default_language} />
       </Drawer>
     </OnboardingStepShell>
+  );
+}
+
+// Card-free section grouping (label + divider), consistent with the auth forms.
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="flex flex-col gap-4">
+      <div className="flex items-center gap-3">
+        <span className="text-2xs font-semibold uppercase tracking-wider text-fg-tertiary">{title}</span>
+        <span className="h-px flex-1 bg-stroke-subtle" />
+      </div>
+      {children}
+    </section>
   );
 }
